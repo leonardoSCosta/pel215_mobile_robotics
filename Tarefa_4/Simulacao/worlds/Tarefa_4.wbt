@@ -1,0 +1,25 @@
+#VRML_SIM R2021b utf8
+WorldInfo {
+  coordinateSystem "NUE"
+}
+Viewpoint {
+  orientation 0.33484713308941233 -0.932158502850917 -0.1376877736930124 5.452291782503679
+  position 4.227427543833685 2.045097292987949 2.4868473052030984
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 5 5
+  floorTileSize 1 1
+}
+Irb4600-40 {
+  rotation 1 0 0 -1.57
+  controller "armController"
+  staticBase TRUE
+}
+SolidBox {
+  translation 1.5 0.75 -1.5
+  size 0.1 1.5 0.1
+}

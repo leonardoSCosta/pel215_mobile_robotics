@@ -1,0 +1,1694 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70212" creator="Ipe 7.2.13">
+<info created="D:20211125170002" modified="D:20211127144327"/>
+<ipestyle name="basic">
+<symbol name="arrow/arc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/farc(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/ptarc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/fptarc(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="mark/circle(sx)" transformations="translations">
+<path fill="sym-stroke">
+0.6 0 0 0.6 0 0 e
+0.4 0 0 0.4 0 0 e
+</path>
+</symbol>
+<symbol name="mark/disk(sx)" transformations="translations">
+<path fill="sym-stroke">
+0.6 0 0 0.6 0 0 e
+</path>
+</symbol>
+<symbol name="mark/fdisk(sfx)" transformations="translations">
+<group>
+<path fill="sym-fill">
+0.5 0 0 0.5 0 0 e
+</path>
+<path fill="sym-stroke" fillrule="eofill">
+0.6 0 0 0.6 0 0 e
+0.4 0 0 0.4 0 0 e
+</path>
+</group>
+</symbol>
+<symbol name="mark/box(sx)" transformations="translations">
+<path fill="sym-stroke" fillrule="eofill">
+-0.6 -0.6 m
+0.6 -0.6 l
+0.6 0.6 l
+-0.6 0.6 l
+h
+-0.4 -0.4 m
+0.4 -0.4 l
+0.4 0.4 l
+-0.4 0.4 l
+h
+</path>
+</symbol>
+<symbol name="mark/square(sx)" transformations="translations">
+<path fill="sym-stroke">
+-0.6 -0.6 m
+0.6 -0.6 l
+0.6 0.6 l
+-0.6 0.6 l
+h
+</path>
+</symbol>
+<symbol name="mark/fsquare(sfx)" transformations="translations">
+<group>
+<path fill="sym-fill">
+-0.5 -0.5 m
+0.5 -0.5 l
+0.5 0.5 l
+-0.5 0.5 l
+h
+</path>
+<path fill="sym-stroke" fillrule="eofill">
+-0.6 -0.6 m
+0.6 -0.6 l
+0.6 0.6 l
+-0.6 0.6 l
+h
+-0.4 -0.4 m
+0.4 -0.4 l
+0.4 0.4 l
+-0.4 0.4 l
+h
+</path>
+</group>
+</symbol>
+<symbol name="mark/cross(sx)" transformations="translations">
+<group>
+<path fill="sym-stroke">
+-0.43 -0.57 m
+0.57 0.43 l
+0.43 0.57 l
+-0.57 -0.43 l
+h
+</path>
+<path fill="sym-stroke">
+-0.43 0.57 m
+0.57 -0.43 l
+0.43 -0.57 l
+-0.57 0.43 l
+h
+</path>
+</group>
+</symbol>
+<symbol name="arrow/fnormal(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/pointed(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/fpointed(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/linear(spx)">
+<path stroke="sym-stroke" pen="sym-pen">
+-1 0.333 m
+0 0 l
+-1 -0.333 l
+</path>
+</symbol>
+<symbol name="arrow/fdouble(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+-1 0 m
+-2 0.333 l
+-2 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/double(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+-1 0 m
+-2 0.333 l
+-2 -0.333 l
+h
+</path>
+</symbol>
+<pen name="heavier" value="0.8"/>
+<pen name="fat" value="1.2"/>
+<pen name="ultrafat" value="2"/>
+<symbolsize name="large" value="5"/>
+<symbolsize name="small" value="2"/>
+<symbolsize name="tiny" value="1.1"/>
+<arrowsize name="large" value="10"/>
+<arrowsize name="small" value="5"/>
+<arrowsize name="tiny" value="3"/>
+<color name="red" value="1 0 0"/>
+<color name="green" value="0 1 0"/>
+<color name="blue" value="0 0 1"/>
+<color name="yellow" value="1 1 0"/>
+<color name="orange" value="1 0.647 0"/>
+<color name="gold" value="1 0.843 0"/>
+<color name="purple" value="0.627 0.125 0.941"/>
+<color name="gray" value="0.745"/>
+<color name="brown" value="0.647 0.165 0.165"/>
+<color name="navy" value="0 0 0.502"/>
+<color name="pink" value="1 0.753 0.796"/>
+<color name="seagreen" value="0.18 0.545 0.341"/>
+<color name="turquoise" value="0.251 0.878 0.816"/>
+<color name="violet" value="0.933 0.51 0.933"/>
+<color name="darkblue" value="0 0 0.545"/>
+<color name="darkcyan" value="0 0.545 0.545"/>
+<color name="darkgray" value="0.663"/>
+<color name="darkgreen" value="0 0.392 0"/>
+<color name="darkmagenta" value="0.545 0 0.545"/>
+<color name="darkorange" value="1 0.549 0"/>
+<color name="darkred" value="0.545 0 0"/>
+<color name="lightblue" value="0.678 0.847 0.902"/>
+<color name="lightcyan" value="0.878 1 1"/>
+<color name="lightgray" value="0.827"/>
+<color name="lightgreen" value="0.565 0.933 0.565"/>
+<color name="lightyellow" value="1 1 0.878"/>
+<dashstyle name="dashed" value="[4] 0"/>
+<dashstyle name="dotted" value="[1 3] 0"/>
+<dashstyle name="dash dotted" value="[4 2 1 2] 0"/>
+<dashstyle name="dash dot dotted" value="[4 2 1 2 1 2] 0"/>
+<textsize name="large" value="\large"/>
+<textsize name="small" value="\small"/>
+<textsize name="tiny" value="\tiny"/>
+<textsize name="Large" value="\Large"/>
+<textsize name="LARGE" value="\LARGE"/>
+<textsize name="huge" value="\huge"/>
+<textsize name="Huge" value="\Huge"/>
+<textsize name="footnote" value="\footnotesize"/>
+<textstyle name="center" begin="\begin{center}" end="\end{center}"/>
+<textstyle name="itemize" begin="\begin{itemize}" end="\end{itemize}"/>
+<textstyle name="item" begin="\begin{itemize}\item{}" end="\end{itemize}"/>
+<gridsize name="4 pts" value="4"/>
+<gridsize name="8 pts (~3 mm)" value="8"/>
+<gridsize name="16 pts (~6 mm)" value="16"/>
+<gridsize name="32 pts (~12 mm)" value="32"/>
+<gridsize name="10 pts (~3.5 mm)" value="10"/>
+<gridsize name="20 pts (~7 mm)" value="20"/>
+<gridsize name="14 pts (~5 mm)" value="14"/>
+<gridsize name="28 pts (~10 mm)" value="28"/>
+<gridsize name="56 pts (~20 mm)" value="56"/>
+<anglesize name="90 deg" value="90"/>
+<anglesize name="60 deg" value="60"/>
+<anglesize name="45 deg" value="45"/>
+<anglesize name="30 deg" value="30"/>
+<anglesize name="22.5 deg" value="22.5"/>
+<opacity name="10%" value="0.1"/>
+<opacity name="30%" value="0.3"/>
+<opacity name="50%" value="0.5"/>
+<opacity name="75%" value="0.75"/>
+<tiling name="falling" angle="-60" step="4" width="1"/>
+<tiling name="rising" angle="30" step="4" width="1"/>
+</ipestyle>
+<page>
+<layer name="lateral"/>
+<layer name="superior"/>
+<layer name="eixos_dh"/>
+<layer name="eixos"/>
+<layer name="angulos"/>
+<layer name="try_2"/>
+<layer name="contas"/>
+<layer name="alpha"/>
+<view layers="lateral superior eixos angulos try_2" active="try_2"/>
+<path layer="eixos" stroke="black" dash="dashed" pen="heavier">
+360 749.499 m
+337.008 749.499 l
+</path>
+<path stroke="black" dash="dashed" pen="heavier">
+360 736 m
+337.008 736 l
+</path>
+<path layer="superior" matrix="1 0 0 1 -32 -40" stroke="red" dash="dashed" pen="heavier">
+48 640 m
+48 576 l
+112 576 l
+112 640 l
+h
+</path>
+<group matrix="1 0 0 1 -32 -40">
+<path matrix="1 0 0 1 8 -8" stroke="black" dash="dashed" pen="ultrafat">
+16.4924 0 0 16.4924 72 616 e
+</path>
+<use name="mark/disk(sx)" pos="80 608" size="large" stroke="black"/>
+</group>
+<group layer="lateral" matrix="1 0 0 1 -32 -76">
+<path stroke="red">
+48 716 m
+112 716 l
+</path>
+<path matrix="1 0 0 1 12 156" stroke="red">
+40 560 m
+36 556 l
+</path>
+<path matrix="1 0 0 1 12 156" stroke="red">
+44 560 m
+40 556 l
+</path>
+<path matrix="1 0 0 1 12 156" stroke="red">
+48 560 m
+44 556 l
+</path>
+<path matrix="1 0 0 1 60 156" stroke="red">
+40 560 m
+36 556 l
+</path>
+<path matrix="1 0 0 1 60 156" stroke="red">
+44 560 m
+40 556 l
+</path>
+<path matrix="1 0 0 1 60 156" stroke="red">
+48 560 m
+44 556 l
+</path>
+<path matrix="1 0 0 1 64 156" stroke="red">
+48 560 m
+44 556 l
+</path>
+<path matrix="1 0 0 1 16 156" stroke="red">
+48 560 m
+44 556 l
+</path>
+<path matrix="1 0 0 1 28 156" stroke="red">
+40 560 m
+36 556 l
+</path>
+<path matrix="1 0 0 1 28 156" stroke="red">
+44 560 m
+40 556 l
+</path>
+<path matrix="1 0 0 1 28 156" stroke="red">
+48 560 m
+44 556 l
+</path>
+<path matrix="1 0 0 1 32 156" stroke="red">
+48 560 m
+44 556 l
+</path>
+<path matrix="1 0 0 1 44 156" stroke="red">
+40 560 m
+36 556 l
+</path>
+<path matrix="1 0 0 1 44 156" stroke="red">
+44 560 m
+40 556 l
+</path>
+<path matrix="1 0 0 1 44 156" stroke="red">
+48 560 m
+44 556 l
+</path>
+<path matrix="1 0 0 1 48 156" stroke="red">
+48 560 m
+44 556 l
+</path>
+<path matrix="1 0 0 1 8 156" stroke="red">
+40 560 m
+36 556 l
+</path>
+</group>
+<group layer="eixos_dh">
+<path stroke="red" pen="ultrafat" arrow="normal/normal">
+80 768 m
+96 776 l
+</path>
+<path stroke="green" pen="ultrafat" arrow="normal/normal">
+80 768 m
+71.676 784.648 l
+</path>
+<use name="mark/disk(sx)" pos="80 768" size="large" stroke="blue"/>
+</group>
+<group matrix="0.71824 -0.695795 0.695795 0.71824 -440.305 308.205">
+<path stroke="red" pen="ultrafat" arrow="normal/normal">
+80 768 m
+96 776 l
+</path>
+<path stroke="green" pen="ultrafat" arrow="normal/normal">
+80 768 m
+71.676 784.648 l
+</path>
+<use name="mark/disk(sx)" pos="80 768" size="large" stroke="blue"/>
+</group>
+<group matrix="0.977468 -0.211081 0.211081 0.977468 -12.4967 46.2503">
+<path stroke="red" pen="ultrafat" arrow="normal/normal">
+80 768 m
+96 776 l
+</path>
+<path stroke="green" pen="ultrafat" arrow="normal/normal">
+80 768 m
+71.676 784.648 l
+</path>
+<use name="mark/disk(sx)" pos="80 768" size="large" stroke="blue"/>
+</group>
+<group>
+<path stroke="blue" pen="ultrafat" arrow="normal/normal">
+80 672 m
+80 696 l
+</path>
+<path stroke="red" pen="ultrafat" arrow="normal/normal">
+80 672 m
+104 672 l
+</path>
+<use name="mark/disk(sx)" pos="80 672" size="large" stroke="green"/>
+</group>
+<group matrix="1 0 0 1 -11.9681 46.4841">
+<path matrix="-0.211081 -0.977468 0.977468 -0.211081 -354.589 1009.63" stroke="blue" pen="ultrafat" arrow="normal/normal">
+80 768 m
+96 776 l
+</path>
+<path matrix="-0.999814 -0.0192669 0.0192669 -0.999814 743.548 1545.81" stroke="green" pen="ultrafat" arrow="normal/normal">
+379.221 769.324 m
+397.25 773.947 l
+</path>
+<use matrix="-0.211081 -0.977468 0.977468 -0.211081 -354.589 1009.63" name="mark/disk(sx)" pos="80 768" size="large" stroke="red"/>
+</group>
+<group>
+<path stroke="red" dash="dashed" arrow="normal/normal">
+332.329 823.372 m
+252 848
+232 788 c
+</path>
+<group>
+<path stroke="navy" pen="ultrafat" arrow="normal/normal">
+336.303 807.874 m
+353.002 812.155 l
+</path>
+<path stroke="violet" pen="ultrafat" arrow="normal/normal">
+336.303 807.874 m
+332.329 823.372 l
+</path>
+<use name="mark/disk(sx)" pos="336.303 807.874" size="large" stroke="lightgreen"/>
+</group>
+</group>
+<group layer="eixos" matrix="1 0 0 1 0 -8">
+<path matrix="1 0 0 1 0 -32" stroke="purple" dash="dashed" pen="heavier">
+16 608 m
+416 608 l
+</path>
+<text matrix="1 0 0 1 4 -96" transformations="translations" pos="412 672" stroke="purple" type="label" width="9.036" height="6.808" depth="0" valign="baseline" style="math">X</text>
+</group>
+<group layer="eixos_dh" matrix="1 0 0 1 -440 24">
+<path stroke="black" fill="gray" pen="heavier">
+444 816 m
+444 796 l
+484 796 l
+484 816 l
+h
+</path>
+<text matrix="1 0 0 1 4 2.294" transformations="translations" pos="444 800" stroke="blue" type="label" width="5.071" height="4.289" depth="0" valign="baseline" style="math">z</text>
+<text matrix="1 0 0 1 12 18.294" transformations="translations" pos="448 784" stroke="red" type="label" width="5.694" height="4.289" depth="0" valign="baseline" style="math">x</text>
+<text matrix="1 0 0 1 24 35.97" transformations="translations" pos="448 768" stroke="green" type="label" width="5.242" height="4.297" depth="1.93" valign="baseline" style="math">y</text>
+</group>
+<path layer="eixos" matrix="1 0 0 1 -23.2198 -31.6556" stroke="black" pen="heavier" arrow="normal/normal" rarrow="normal/normal">
+367.252 815.808 m
+367.252 672 l
+</path>
+<path matrix="1 0 0 1 -32 -40" stroke="black" pen="heavier" arrow="normal/normal" rarrow="normal/normal">
+80 608 m
+364 608 l
+</path>
+<path matrix="1 0 0 1 -32 -8" stroke="black" pen="heavier" arrow="normal/normal" rarrow="normal/normal">
+364.025 467.622 m
+364.025 576 l
+</path>
+<group layer="superior" matrix="1 0 0 1 -32 -8">
+<path matrix="0.934293 -0.356506 0.356506 0.934293 -211.499 36.4705" stroke="black" pen="ultrafat">
+64 632 m
+64 584 l
+96 584 l
+96 632 l
+h
+</path>
+<path matrix="0.934293 -0.356506 0.356506 0.934293 -222.908 6.57309" stroke="black" pen="ultrafat">
+80 640 m
+112 640 l
+</path>
+<path matrix="0.934293 -0.356506 0.356506 0.934293 -222.908 6.57309" stroke="black" pen="heavier">
+112 640 m
+144 640 l
+</path>
+</group>
+<group matrix="1 0 0 1 -32 -8">
+<path matrix="0.934293 -0.356506 0.356506 0.934293 -136.756 7.94995" stroke="black" pen="ultrafat">
+64 632 m
+64 584 l
+96 584 l
+96 632 l
+h
+</path>
+<path matrix="0.934293 -0.356506 0.356506 0.934293 -133.215 -27.6515" stroke="black" pen="ultrafat">
+80 640 m
+112 640 l
+</path>
+<path stroke="black" pen="heavier">
+199.589 530.367 m
+214.538 524.663 l
+</path>
+</group>
+<text layer="eixos" matrix="1 0 0 1 -32 -8" transformations="translations" pos="372 520" stroke="black" type="label" width="5.242" height="4.297" depth="1.93" valign="baseline" style="math">y</text>
+<text matrix="1 0 0 1 -41.579 -79.412" transformations="translations" pos="228 648" stroke="black" type="label" width="5.694" height="4.289" depth="0" valign="baseline" style="math">x</text>
+<text matrix="1 0 0 1 -31.9678 -21.8961" transformations="translations" pos="376 732" stroke="black" type="label" width="5.071" height="4.289" depth="0" valign="baseline" style="math">z</text>
+<group layer="angulos" matrix="1 0 0 1 -32 -8">
+<path stroke="violet" pen="heavier" arrow="normal/normal" rarrow="normal/normal">
+193.478 576 m
+113.478 0 0 -113.478 80 576 186.021 535.544 a
+</path>
+<text transformations="translations" pos="196 552" stroke="violet" type="label" width="9.146" height="6.923" depth="1.49" valign="baseline" style="math">\theta_1</text>
+</group>
+<group layer="lateral" matrix="0.955711 -0.294305 0.294305 0.955711 -254.484 25.5581">
+<group>
+<path matrix="0.894427 0.447214 -0.447214 0.894427 294.663 159.79" stroke="black" pen="ultrafat">
+16 0 0 16 80 640 e
+</path>
+<path matrix="0.894427 0.447214 -0.447214 0.894427 294.663 159.79" stroke="black" pen="ultrafat">
+80 640 m
+112 640 l
+</path>
+<path matrix="0.894427 0.447214 -0.447214 0.894427 294.663 159.79" stroke="black" pen="heavier">
+112 640 m
+144 640 l
+</path>
+</group>
+<text matrix="1 0 0 1 36 64" transformations="translations" pos="68 732" stroke="black" type="label" width="11.25" height="6.812" depth="1.49" valign="baseline" style="math">L_2</text>
+</group>
+<group matrix="1 0 0 1 -32 -32">
+<group matrix="1 0 0 1 0 -48">
+<path stroke="black" pen="ultrafat">
+64 768 m
+64 720 l
+96 720 l
+96 768 l
+h
+</path>
+<path matrix="1 0 0 1 0 176" stroke="black" pen="ultrafat">
+80 592 m
+80 624 l
+</path>
+</group>
+<text matrix="1 0 0 1 -8 0" transformations="translations" pos="68 732" stroke="black" type="label" width="11.25" height="6.812" depth="1.49" valign="baseline" style="math">L_1</text>
+</group>
+<path layer="eixos" stroke="blue" pen="heavier" arrow="normal/normal" rarrow="normal/normal">
+48 704 m
+337.008 704.155 l
+</path>
+<text layer="try_2" matrix="1 0 0 1 -5.513 -18.1622" transformations="translations" pos="192 712" stroke="blue" type="label" width="12.034" height="6.812" depth="1.49" valign="baseline" style="math">R_1</text>
+<path layer="eixos" matrix="1 0 0 1 -53.976 -32.3928" stroke="blue" pen="heavier" arrow="normal/normal" rarrow="normal/normal">
+406.008 816.545 m
+406.008 768.049 l
+</path>
+<text matrix="1 0 0 1 -27.9678 -30.7565" transformations="translations" pos="380 788" stroke="blue" type="label" width="28.497" height="6.812" depth="1.49" valign="baseline" style="math">z - L_1</text>
+<path layer="try_2" matrix="1 0 0 1 -32 -32" stroke="seagreen" dash="dashed" pen="heavier">
+80.0002 768 m
+369.008 816.545 l
+369.008 768 l
+80.0002 768 l
+</path>
+<path matrix="1 0 0 1 -32 -32" stroke="seagreen" pen="heavier">
+127.349 775.881 m
+48 0 0 -48 80.0002 768 128 768 a
+</path>
+<text matrix="1 0 0 1 -40 -32" transformations="translations" pos="120 760" stroke="seagreen" type="label" width="10.405" height="6.926" depth="1.93" valign="baseline" style="math">\phi_1</text>
+<text layer="contas" matrix="1 0 0 1 -53.2036 52.3523" transformations="translations" pos="456 744" stroke="purple" type="label" width="75.115" height="8.852" depth="4.43" valign="baseline" style="math">\phi_1 = \arctan{\frac{z-L_1}{R_1}}</text>
+<text matrix="1 0 0 1 -53.2036 59.7301" transformations="translations" pos="456 720" stroke="black" type="label" width="75.453" height="7.473" depth="2.49" valign="baseline" style="math">\theta_2 = - (120 - \phi_1)</text>
+<path layer="angulos" matrix="1 0 0 1 -32 -32" stroke="blue" pen="heavier">
+158.995 781.499 m
+148.579 753.345 l
+</path>
+<group matrix="1 0 0 1 -32 -32">
+<text matrix="1 0 0 1 -48 20" transformations="translations" pos="136 780" stroke="blue" type="label" width="9.146" height="6.923" depth="1.49" valign="baseline" style="math">\theta_2</text>
+<path stroke="blue" pen="heavier">
+80.0002 768 m
+52.4442 815.729 l
+</path>
+<path stroke="blue" pen="heavier" arrow="normal/normal">
+66.2222 791.865 m
+27.556 0 0 -27.556 80.0002 768 107.182 772.524 a
+</path>
+<path stroke="blue" pen="heavier" arrow="normal/normal" rarrow="normal/normal">
+58.2997 805.587 m
+43.4011 0 0 -43.4011 80.0002 768 80 811.401 a
+</path>
+<text matrix="1 0 0 1 -8 0" transformations="translations" pos="64 816" stroke="blue" type="label" width="14.543" height="6.86" depth="0" valign="baseline" style="math">30^\circ</text>
+</group>
+<path matrix="1 0 0 1 -32 -32" stroke="blue" pen="heavier" arrow="normal/normal">
+150.694 759.061 m
+23.9246 0 0 23.9246 158.995 781.499 182.107 775.317 a
+</path>
+<text matrix="1 0 0 1 -32 -32" transformations="translations" pos="168 752" stroke="blue" type="label" width="9.146" height="6.923" depth="1.49" valign="baseline" style="math">\theta_3</text>
+<path matrix="1 0 0 1 -32 -32" stroke="blue" pen="heavier" arrow="normal/normal" rarrow="normal/normal">
+136.515 777.493 m
+22.8342 0 0 22.8342 158.995 781.499 151.072 760.084 a
+</path>
+<text matrix="1 0 0 1 -40 -32" transformations="translations" pos="136 752" stroke="blue" type="label" width="14.543" height="6.86" depth="0" valign="baseline" style="math">50^\circ</text>
+<text layer="contas" matrix="1 0 0 1 -53.2036 52.4135" transformations="translations" pos="456 760" stroke="black" type="label" width="67.709" height="7.473" depth="2.49" valign="baseline" style="math">\theta_1 = \arctan y/x</text>
+<path layer="try_2" matrix="1 0 0 1 -32 -32" stroke="purple" pen="heavier">
+158.995 781.499 m
+369.008 816.546 l
+369.008 781.499 l
+158.995 781.499 l
+</path>
+<path matrix="1 0 0 1 -9.00848 -32" stroke="purple" pen="heavier" arrow="normal/tiny" rarrow="normal/tiny">
+369.008 781.499 m
+369.008 768 l
+</path>
+<text matrix="1 0 0 1 -61.3331 -28.1214" transformations="translations" pos="424 768" stroke="purple" type="label" width="37.208" height="6.926" depth="1.93" valign="baseline" style="math">L_2 \sin{\phi_1}</text>
+<path matrix="1 0 0 1 -32 -32" stroke="purple" pen="heavier" arrow="normal/normal" rarrow="normal/normal">
+158.995 815.782 m
+80 815.782 l
+</path>
+<text matrix="1 0 0 1 -35.6598 -38.2876" transformations="translations" pos="104 824" stroke="purple" type="label" width="38.315" height="6.926" depth="1.93" valign="baseline" style="math">L_2\cos{\phi_1}</text>
+<text layer="contas" matrix="1 -0 0 1 170.796 -44.7932" pos="232 808" stroke="purple" type="label" width="220.398" height="9.314" depth="3.04" valign="baseline" style="math">R_a = \sqrt{(R_1 - (L_2\cos \phi_1))^2 + (z-L_1 - L_2\sin \phi_1)^2}</text>
+<text layer="try_2" matrix="1 0 0 1 -27.4161 -36.842" transformations="translations" pos="256 808" stroke="purple" type="label" width="12.384" height="6.812" depth="1.49" valign="baseline" style="math">R_a</text>
+<path matrix="1 0 0 1 -32 -32" stroke="orange" pen="heavier">
+203.829 788.981 m
+45.454 0 0 -45.454 158.995 781.499 202.906 769.754 a
+</path>
+<text matrix="1 0 0 1 -40 -30.8919" transformations="translations" pos="208 792" stroke="orange" type="label" width="10.405" height="6.926" depth="1.93" valign="baseline" style="math">\phi_2</text>
+<text layer="contas" matrix="1 0 0 1 -53.0166 58.4776" transformations="translations" pos="455.813 688.858" stroke="orange" type="label" width="138.716" height="8.112" depth="2.47" valign="baseline" style="math">L_4^2 = R_a^2 + L_3^2 - 2 R_a L_3 \times \cos{\phi_2}</text>
+<text matrix="1 0 0 1 -53.5616 56.3544" transformations="translations" pos="456.358 672.493" stroke="orange" type="label" width="95.909" height="11.299" depth="4.43" valign="baseline" style="math">\phi_2 = \arccos{\frac{L_4^2 - R_a^2 - L_3^2}{-2R_aL_3}}</text>
+<text matrix="1 0 0 1 -55.1986 56.3722" transformations="translations" pos="457.995 656.4" stroke="black" type="label" width="59.956" height="6.926" depth="1.93" valign="baseline" style="math">\theta_3 = 120 - \phi_2</text>
+<path layer="angulos" stroke="blue" pen="heavier">
+204.279 728.826 m
+196.072 759.402 l
+</path>
+<path matrix="1 0 0 1 -32 -32" stroke="blue" pen="heavier" arrow="normal/normal" rarrow="normal/normal">
+211.044 767.577 m
+26.1224 0 0 -26.1224 236.279 760.826 229.508 786.056 a
+</path>
+<text matrix="1 0 0 1 -43.503 -29.6123" transformations="translations" pos="217.8 779.29" stroke="blue" type="label" width="14.543" height="6.86" depth="0" valign="baseline" style="math">40^\circ</text>
+<path matrix="1 0 0 1 -32 -32" stroke="blue" pen="heavier" arrow="normal/normal">
+229.508 786.056 m
+26.1224 0 0 -26.1224 236.279 760.826 260.366 770.938 a
+</path>
+<text matrix="1 0 0 1 -30.2311 -30.5259" transformations="translations" pos="242.412 786.219" stroke="blue" type="label" width="9.146" height="6.923" depth="1.49" valign="baseline" style="math">\theta_4</text>
+<path layer="try_2" matrix="1 0 0 1 -32 -32" stroke="orange" pen="heavier">
+224.597 763.951 m
+12.0933 0 0 -12.0933 236.279 760.826 247.43 765.507 a
+</path>
+<text matrix="1 0 0 1 -7.35475 -72.4257" transformations="translations" pos="208 792" stroke="orange" type="label" width="10.405" height="6.926" depth="1.93" valign="baseline" style="math">\phi_3</text>
+<text layer="contas" matrix="1 0 0 1 -53.5616 22.3309" transformations="translations" pos="456.358 672.493" stroke="orange" type="label" width="95.909" height="11.299" depth="4.43" valign="baseline" style="math">\phi_3 = \arccos{\frac{R_a^2 - L_4^2 - L_3^2}{-2L_4L_3}}</text>
+<text matrix="1 0 0 1 -55.1986 21.8017" transformations="translations" pos="457.995 656.4" stroke="black" type="label" width="70.472" height="7.473" depth="2.49" valign="baseline" style="math">\theta_4 =  - (\phi_3 - 60)</text>
+<path layer="try_2" matrix="1 0 0 1 -32 -32" stroke="orange" dash="dashed" pen="heavier">
+158.995 781.499 m
+236.279 760.826 l
+369.008 816.545 l
+158.995 781.499 l
+</path>
+<path layer="alpha" matrix="1 0 0 -1 416 888" stroke="seagreen" pen="fat">
+64 224 m
+128 320 l
+64 320 l
+128 400 l
+128 320 l
+64 224 m
+64 320 l
+</path>
+<text matrix="1 0 0 -1 402.105 881.251" transformations="translations" pos="112 256" stroke="seagreen" type="label" width="11.25" height="6.812" depth="1.49" valign="baseline" style="math">L_2
+</text>
+<text matrix="1 0 0 -1 413.221 884.427" transformations="translations" pos="96 320" stroke="seagreen" type="label" width="11.25" height="6.812" depth="1.49" valign="baseline" style="math">L_3</text>
+<text matrix="1 0 0 -1 416 888" transformations="translations" pos="79.0997 356.92" stroke="seagreen" type="label" width="11.25" height="6.812" depth="1.49" valign="baseline" style="math">L_4</text>
+<path matrix="1 0 0 -1 416 888" stroke="seagreen" pen="fat" arrow="normal/normal" rarrow="normal/normal">
+80 320 m
+48 0 0 48 128 320 101.374 280.062 a
+</path>
+<path matrix="1 0 0 -1 416 888" stroke="seagreen" pen="fat" arrow="normal/normal" rarrow="normal/normal">
+112 320 m
+48 0 0 48 64 320 93.9854 357.482 a
+</path>
+<text matrix="1 0 0 -1 409.242 883.602" transformations="translations" pos="80 288" stroke="seagreen" type="label" width="10.842" height="4.294" depth="1.49" valign="baseline" style="math">\alpha_1</text>
+<text matrix="1 0 0 -1 443.288 831.063" transformations="translations" pos="80 288" stroke="seagreen" type="label" width="10.842" height="4.294" depth="1.49" valign="baseline" style="math">\alpha_2</text>
+<text matrix="1 0 0 1 225.93 248.483" transformations="translations" pos="144.172 287.648" stroke="seagreen" type="label" width="122.133" height="7.473" depth="2.49" valign="baseline" style="math">\alpha_1 = \arccos{L_3/L_2} = 42,98^\circ</text>
+<text matrix="1 0 0 1 211.859 187.511" transformations="translations" pos="157.272 334.89" stroke="seagreen" type="label" width="122.133" height="7.473" depth="2.49" valign="baseline" style="math">\alpha_2 = \arccos{L_3/L_4} = 59,44^\circ</text>
+<path matrix="1 0 0 1 0 24" stroke="seagreen" pen="fat" arrow="normal/normal" rarrow="normal/normal">
+524.222 488.722 m
+31.6595 0 0 -31.6595 544 464 544 495.66 a
+</path>
+<text matrix="1 0 0 -1 444.172 812.26" transformations="translations" pos="80 288" stroke="seagreen" type="label" width="10.842" height="4.294" depth="1.49" valign="baseline" style="math">\alpha_3</text>
+<text matrix="1 0 0 1 211.553 171.01" transformations="translations" pos="157.272 334.89" stroke="seagreen" type="label" width="121.026" height="7.473" depth="2.49" valign="baseline" style="math">\alpha_3 = \arcsin{L_3/L_4} = 59,44^\circ</text>
+<path matrix="1 0 0 1 0 24" stroke="seagreen" pen="fat">
+536 544 m
+536 536 l
+544 536 l
+</path>
+<path matrix="1 0 0 1 0 24" stroke="seagreen" pen="fat">
+480 552 m
+488 552 l
+488 544 l
+</path>
+<group layer="eixos">
+<text matrix="1 0 0 1 -19.6492 -23.0345" transformations="translations" pos="64 832" stroke="purple" type="label" width="7.513" height="6.808" depth="0" valign="baseline" style="math">Z</text>
+<path matrix="1 0 0 1 -32 -32" stroke="purple" dash="dashed" pen="heavier">
+80 840 m
+80 656 l
+</path>
+</group>
+<group matrix="1 0 0 1 0 24">
+<path matrix="1 0 0 1 -32 -64" stroke="purple" dash="dashed" pen="heavier">
+80 656 m
+80 560 l
+</path>
+<text matrix="1 0 0 1 -23.999 -34.36" transformations="translations" pos="68 628" stroke="purple" type="label" width="7.998" height="6.808" depth="0" valign="baseline" style="math">Y</text>
+</group>
+<group layer="lateral">
+<group matrix="0.966037 -0.258403 0.258403 0.966037 -192.948 172.58">
+<path matrix="1 0 0 1 80 0" stroke="black" pen="ultrafat">
+16 0 0 16 80 640 e
+</path>
+<path matrix="1 0 0 1 80 0" stroke="black" pen="ultrafat">
+80 640 m
+112 640 l
+</path>
+<path matrix="1 0 0 1 80 0" stroke="black" pen="heavier">
+112 640 m
+144 640 l
+</path>
+</group>
+<text matrix="0.999009 0.0444951 -0.0444951 0.999009 125.874 -7.19257" transformations="translations" pos="68 732" stroke="black" type="label" width="11.25" height="6.812" depth="1.49" valign="baseline" style="math">L_3</text>
+</group>
+<group>
+<group>
+<path stroke="black" pen="ultrafat">
+263.29 753.599 m
+337.008 784.545 l
+</path>
+<use matrix="0.92205 0.38707 -0.38707 0.92205 226.839 96.2505" name="mark/disk(sx)" pos="368 592" size="large" stroke="black"/>
+</group>
+<group matrix="0.92205 0.38707 -0.38707 0.92205 230.712 45.8177">
+<path matrix="1 0 0 1 160 0" stroke="black" pen="ultrafat">
+16 0 0 16 80 640 e
+</path>
+<path matrix="1 0 0 1 160 0" stroke="black" pen="ultrafat">
+80 640 m
+112 640 l
+</path>
+<path matrix="1 0 0 1 160 0" stroke="black" pen="heavier">
+112 640 m
+144 640 l
+</path>
+</group>
+<text matrix="0.98929 0.145962 -0.145962 0.98929 270.465 -7.88234" transformations="translations" pos="68 732" stroke="black" type="label" width="11.25" height="6.812" depth="1.49" valign="baseline" style="math">L_4</text>
+</group>
+<group layer="superior" matrix="1 0 0 1 0 24">
+<group matrix="1 0 0 1 -32 -32">
+<path matrix="0.934293 -0.356506 0.356506 0.934293 -62.0125 -20.5706" stroke="black" pen="ultrafat">
+64 632 m
+64 584 l
+96 584 l
+96 632 l
+h
+</path>
+<path matrix="0.934293 -0.356506 0.356506 0.934293 -58.472 -56.172" stroke="black" pen="ultrafat">
+80 640 m
+112 640 l
+</path>
+<path stroke="black" pen="heavier">
+274.333 501.847 m
+289.282 496.143 l
+</path>
+</group>
+<group>
+<path stroke="black" pen="ultrafat">
+257.282 464.143 m
+332.025 435.622 l
+</path>
+<use matrix="0.934293 -0.356506 0.356506 0.934293 -222.846 13.7151" name="mark/disk(sx)" pos="368 592" size="large" stroke="black"/>
+</group>
+</group>
+<path layer="eixos" stroke="black" dash="dashed" pen="heavier">
+344.032 640.344 m
+80 640 l
+</path>
+<path stroke="black" dash="dashed" pen="heavier">
+126.995 749.499 m
+126.995 783.782 l
+</path>
+<path stroke="black" dash="dashed" pen="heavier">
+337.008 704.155 m
+337.008 736 l
+</path>
+<text layer="contas" matrix="1 0 0 1 210.796 -50.5515" transformations="translations" pos="192 712" stroke="blue" type="label" width="67.331" height="9.544" depth="2.81" valign="baseline" style="math">R_1 = \sqrt{x^2+y^2}</text>
+<path layer="try_2" stroke="seagreen" pen="heavier">
+48 744 m
+56 744 l
+56 736 l
+</path>
+</page>
+<page>
+<layer name="manip"/>
+<layer name="eixos_dh"/>
+<view layers="manip eixos_dh" active="eixos_dh"/>
+<group layer="manip" matrix="0.999991 -0.00432936 0.00432936 0.999991 -18.77 160.352">
+<path stroke="black" pen="ultrafat">
+16 0 0 16 80 640 e
+</path>
+<path stroke="black" pen="ultrafat">
+80 640 m
+112 640 l
+</path>
+<path stroke="black" pen="heavier">
+112 640 m
+144 640 l
+</path>
+</group>
+<group matrix="1 0.00000282 -0.00000282 1 -15.8579 159.999">
+<path matrix="1 0 0 1 80 0" stroke="black" pen="ultrafat">
+16 0 0 16 80 640 e
+</path>
+<path matrix="1 0 0 1 80 0" stroke="black" pen="ultrafat">
+80 640 m
+112 640 l
+</path>
+<path matrix="1 0 0 1 80 0" stroke="black" pen="heavier">
+112 640 m
+144 640 l
+</path>
+</group>
+<group matrix="1 -0.00000504 0.00000504 1 -15.8616 160.001">
+<path matrix="1 0 0 1 160 0" stroke="black" pen="ultrafat">
+16 0 0 16 80 640 e
+</path>
+<path matrix="1 0 0 1 160 0" stroke="black" pen="ultrafat">
+80 640 m
+112 640 l
+</path>
+<path matrix="1 0 0 1 160 0" stroke="black" pen="heavier">
+112 640 m
+144 640 l
+</path>
+</group>
+<group matrix="1 0 0 1 -16.0002 -12.0004">
+<path stroke="red">
+48 716 m
+112 716 l
+</path>
+<path matrix="1 0 0 1 12 156" stroke="red">
+40 560 m
+36 556 l
+</path>
+<path matrix="1 0 0 1 12 156" stroke="red">
+44 560 m
+40 556 l
+</path>
+<path matrix="1 0 0 1 12 156" stroke="red">
+48 560 m
+44 556 l
+</path>
+<path matrix="1 0 0 1 60 156" stroke="red">
+40 560 m
+36 556 l
+</path>
+<path matrix="1 0 0 1 60 156" stroke="red">
+44 560 m
+40 556 l
+</path>
+<path matrix="1 0 0 1 60 156" stroke="red">
+48 560 m
+44 556 l
+</path>
+<path matrix="1 0 0 1 64 156" stroke="red">
+48 560 m
+44 556 l
+</path>
+<path matrix="1 0 0 1 16 156" stroke="red">
+48 560 m
+44 556 l
+</path>
+<path matrix="1 0 0 1 28 156" stroke="red">
+40 560 m
+36 556 l
+</path>
+<path matrix="1 0 0 1 28 156" stroke="red">
+44 560 m
+40 556 l
+</path>
+<path matrix="1 0 0 1 28 156" stroke="red">
+48 560 m
+44 556 l
+</path>
+<path matrix="1 0 0 1 32 156" stroke="red">
+48 560 m
+44 556 l
+</path>
+<path matrix="1 0 0 1 44 156" stroke="red">
+40 560 m
+36 556 l
+</path>
+<path matrix="1 0 0 1 44 156" stroke="red">
+44 560 m
+40 556 l
+</path>
+<path matrix="1 0 0 1 44 156" stroke="red">
+48 560 m
+44 556 l
+</path>
+<path matrix="1 0 0 1 48 156" stroke="red">
+48 560 m
+44 556 l
+</path>
+<path matrix="1 0 0 1 8 156" stroke="red">
+40 560 m
+36 556 l
+</path>
+</group>
+<group matrix="1 0 0 1 -16.0002 -16.0004">
+<path stroke="black" pen="ultrafat">
+64 768 m
+64 720 l
+96 720 l
+96 768 l
+h
+</path>
+<path matrix="1 0 0 1 0 176" stroke="black" pen="ultrafat">
+80 592 m
+80 624 l
+</path>
+</group>
+<group layer="eixos_dh" matrix="0.892482 -0.451082 0.451082 0.892482 -353.83 150.66">
+<path stroke="red" pen="ultrafat" arrow="normal/normal">
+80 768 m
+96 776 l
+</path>
+<path stroke="green" pen="ultrafat" arrow="normal/normal">
+80 768 m
+71.676 784.648 l
+</path>
+<use name="mark/disk(sx)" pos="80 768" size="large" stroke="blue"/>
+</group>
+<group matrix="0.894428 -0.447211 0.447211 0.894428 -270.871 148.856">
+<path stroke="red" pen="ultrafat" arrow="normal/normal">
+80 768 m
+96 776 l
+</path>
+<path stroke="green" pen="ultrafat" arrow="normal/normal">
+80 768 m
+71.676 784.648 l
+</path>
+<use name="mark/disk(sx)" pos="80 768" size="large" stroke="blue"/>
+</group>
+<group matrix="0.894425 -0.447217 0.447217 0.894425 -190.876 148.859">
+<path stroke="red" pen="ultrafat" arrow="normal/normal">
+80 768 m
+96 776 l
+</path>
+<path stroke="green" pen="ultrafat" arrow="normal/normal">
+80 768 m
+71.676 784.648 l
+</path>
+<use name="mark/disk(sx)" pos="80 768" size="large" stroke="blue"/>
+</group>
+<group matrix="1 0 0 1 -16.0002 31.9996">
+<path stroke="blue" pen="ultrafat" arrow="normal/normal">
+80 672 m
+80 696 l
+</path>
+<path stroke="red" pen="ultrafat" arrow="normal/normal">
+80 672 m
+104 672 l
+</path>
+<use name="mark/disk(sx)" pos="80 672" size="large" stroke="green"/>
+</group>
+<group layer="manip" matrix="0.968672 -0.248345 0.248345 0.968672 -190.257 100.954">
+<path matrix="0.968673 0.24834 -0.24834 0.968673 197.975 -69.9791" stroke="black" pen="ultrafat">
+304 832 m
+304 800 l
+352 800 l
+352 832 l
+h
+</path>
+<group>
+<path stroke="black" pen="ultrafat">
+336.303 807.874 m
+367.252 815.808 l
+</path>
+<use matrix="0.968673 0.24834 -0.24834 0.968673 157.798 150.965" name="mark/disk(sx)" pos="368 592" size="large" stroke="black"/>
+</group>
+</group>
+<group layer="eixos_dh" matrix="0.968672 -0.248345 0.248345 0.968672 -190.257 100.954">
+<path stroke="red" dash="dashed" arrow="normal/normal">
+332.329 823.372 m
+252 848
+232 788 c
+</path>
+<group>
+<path stroke="navy" pen="ultrafat" arrow="normal/normal">
+336.303 807.874 m
+353.002 812.155 l
+</path>
+<path stroke="violet" pen="ultrafat" arrow="normal/normal">
+336.303 807.874 m
+332.329 823.372 l
+</path>
+<use name="mark/disk(sx)" pos="336.303 807.874" size="large" stroke="lightgreen"/>
+</group>
+</group>
+<group matrix="1 0 0 1 7.9998 79.9996">
+<path matrix="0 1 -1 0 1080 360" stroke="blue" pen="ultrafat" arrow="normal/normal">
+360 720 m
+360 700 l
+</path>
+<path matrix="0 -1 1 0 -360 1080" stroke="green" pen="ultrafat" arrow="normal/normal">
+360 720 m
+340 720 l
+</path>
+<use matrix="-0.447217 -0.894425 0.894425 -0.447217 -291.05 1135.01" name="mark/disk(sx)" pos="80 768" size="large" stroke="red"/>
+</group>
+<group layer="manip" matrix="1 0 0 1 -440 24">
+<path stroke="black" fill="gray" pen="heavier">
+444 816 m
+444 796 l
+484 796 l
+484 816 l
+h
+</path>
+<text matrix="1 0 0 1 4 2.294" transformations="translations" pos="444 800" stroke="blue" type="label" width="8.598" height="7.412" depth="0" valign="baseline" size="LARGE" style="math">z</text>
+<text matrix="1 0 0 1 12 18.294" transformations="translations" pos="448 784" stroke="red" type="label" width="9.579" height="7.412" depth="0" valign="baseline" size="LARGE" style="math">x</text>
+<text matrix="1 0 0 1 24 35.97" transformations="translations" pos="448 768" stroke="green" type="label" width="8.837" height="7.41" depth="3.35" valign="baseline" size="LARGE" style="math">y</text>
+</group>
+</page>
+<page>
+<layer name="manip"/>
+<view layers="manip" active="manip"/>
+<group layer="manip" matrix="1 0 0 1 -16 -48">
+<path stroke="black" pen="ultrafat">
+16.4924 0 0 16.4924 96 704 e
+</path>
+<path stroke="black" pen="ultrafat">
+109.162 694.063 m
+139.338 724.023 l
+</path>
+<path stroke="black" pen="ultrafat">
+83.8337 715.135 m
+118.8 749.688 l
+</path>
+<path stroke="black" pen="ultrafat">
+118.8 749.688 m
+16.4924 0 0 -16.4924 128 736 139.338 724.023 a
+</path>
+</group>
+<group matrix="1 0 0 1 31.5082 80.1391">
+<path stroke="black" pen="ultrafat">
+16.4924 0 0 16.4924 96 704 e
+</path>
+<path stroke="black" pen="ultrafat">
+109.162 694.063 m
+139.338 724.023 l
+</path>
+<path stroke="black" pen="ultrafat">
+83.8337 715.135 m
+118.8 749.688 l
+</path>
+<path stroke="black" pen="ultrafat">
+118.8 749.688 m
+16.4924 0 0 -16.4924 128 736 139.338 724.023 a
+</path>
+</group>
+<group matrix="-0.706564 0.707649 -0.707649 -0.706564 838.784 1218.67">
+<path stroke="black" pen="ultrafat">
+16.4924 0 0 16.4924 96 704 e
+</path>
+<path stroke="black" pen="ultrafat">
+109.162 694.063 m
+139.338 724.023 l
+</path>
+<path stroke="black" pen="ultrafat">
+83.8337 715.135 m
+118.8 749.688 l
+</path>
+<path stroke="black" pen="ultrafat">
+118.8 749.688 m
+16.4924 0 0 -16.4924 128 736 139.338 724.023 a
+</path>
+</group>
+<path stroke="black" pen="heavier">
+64 544 m
+128 544 l
+</path>
+<use matrix="1 0 0 1 147.477 -6.5025" name="mark/disk(sx)" pos="352 784" size="large" stroke="black"/>
+<group>
+<path matrix="-0.707649 -0.706564 0.706564 -0.707649 -333.487 1158.02" stroke="black" fill="white" pen="ultrafat">
+16.4924 0 0 16.4924 96 704 e
+</path>
+<path matrix="-0.707649 -0.706564 0.706564 -0.707649 -333.487 1158.02" stroke="black" fill="white" pen="ultrafat">
+109.162 694.063 m
+139.338 724.023 l
+83.8337 715.135 m
+118.8 749.688 l
+115.675 746.637 m
+16.3864 0 0 -16.3864 128.073 735.923 139.338 724.023 a
+</path>
+</group>
+<path stroke="black" pen="heavier">
+96 592 m
+96 648.88 l
+</path>
+<path stroke="black" pen="heavier">
+171.481 827.481 m
+180 836 l
+224 836 l
+177.182 789.182 l
+211.077 789.182 l
+</path>
+<group matrix="1 0 0 1 226.648 68.4547">
+<path stroke="black" pen="ultrafat">
+16.4924 0 0 16.4924 96 704 e
+</path>
+<path stroke="black" pen="ultrafat">
+109.162 694.063 m
+139.338 724.023 l
+</path>
+<path stroke="black" pen="ultrafat">
+83.8337 715.135 m
+118.8 749.688 l
+</path>
+<path stroke="black" pen="ultrafat">
+118.8 749.688 m
+16.4924 0 0 -16.4924 128 736 139.338 724.023 a
+</path>
+</group>
+<group matrix="-0.706564 0.707649 -0.707649 -0.706564 838.784 1218.67">
+<path stroke="black" pen="ultrafat">
+16.4924 0 0 16.4924 96 704 e
+</path>
+<path stroke="black" pen="ultrafat">
+109.162 694.063 m
+139.338 724.023 l
+</path>
+<path stroke="black" pen="ultrafat">
+83.8337 715.135 m
+118.8 749.688 l
+</path>
+<path stroke="black" pen="ultrafat">
+118.8 749.688 m
+16.4924 0 0 -16.4924 128 736 139.338 724.023 a
+</path>
+</group>
+<path stroke="black" pen="heavier">
+272.769 789.182 m
+316.233 789.182 l
+</path>
+<path matrix="1 0 0 1 195.14 -11.6843" stroke="black" pen="heavier">
+171.481 827.481 m
+180 836 l
+224 836 l
+177.182 789.182 l
+211.077 789.182 l
+</path>
+<group matrix="-0.706564 0.707649 -0.707649 -0.706564 1033.92 1206.98">
+<path stroke="black" pen="ultrafat">
+16.4924 0 0 16.4924 96 704 e
+</path>
+<path stroke="black" pen="ultrafat">
+109.162 694.063 m
+139.338 724.023 l
+</path>
+<path stroke="black" pen="ultrafat">
+83.8337 715.135 m
+118.8 749.688 l
+</path>
+<path stroke="black" pen="ultrafat">
+118.8 749.688 m
+16.4924 0 0 -16.4924 128 736 139.338 724.023 a
+</path>
+</group>
+<path stroke="black" pen="heavier">
+467.908 777.497 m
+499.477 777.497 l
+</path>
+<path stroke="black" pen="heavier">
+80 656 m
+60.5855 636.586 l
+60 636 l
+108 764 l
+127.508 784.139 m
+108 764 l
+</path>
+</page>
+<page>
+<layer name="manip"/>
+<layer name="eixos" edit="no"/>
+<layer name="input" edit="no"/>
+<layer name="sol"/>
+<layer name="contas"/>
+<layer name="cotas"/>
+<view layers="manip eixos input sol contas cotas" active="sol"/>
+<group layer="eixos" matrix="1 0 0 1 0 -16">
+<group>
+<path stroke="darkcyan" dash="dashed" pen="fat">
+64 480 m
+304 480 l
+</path>
+<path stroke="darkcyan" dash="dashed" pen="fat">
+64 528 m
+64 368 l
+</path>
+<text matrix="1 0 0 1 -5.636 0" transformations="translations" pos="64 528" stroke="darkcyan" type="label" width="11.272" height="9.803" depth="0" valign="baseline" size="Large" style="math">Y</text>
+</group>
+<text matrix="1 0 0 1 0 -132.901" transformations="translations" pos="304 608" stroke="darkcyan" type="label" width="12.786" height="9.803" depth="0" valign="baseline" size="Large" style="math">X</text>
+</group>
+<group layer="input" matrix="1 0 0 1 -17.9675 14.7526">
+<path stroke="red" pen="fat">
+248 808 m
+264 792 l
+</path>
+<path stroke="red" pen="fat">
+248 792 m
+264 808 l
+</path>
+</group>
+<group layer="manip" matrix="1 0 0 1 -16 336">
+<path stroke="black" pen="heavier">
+48 256 m
+112 256 l
+</path>
+<path stroke="black" pen="heavier">
+48 256 m
+40 248 l
+</path>
+<path stroke="black" pen="heavier">
+56 256 m
+48 248 l
+</path>
+<path stroke="black" pen="heavier">
+64 256 m
+56 248 l
+</path>
+<path stroke="black" pen="heavier">
+72 256 m
+64 248 l
+</path>
+<path stroke="black" pen="heavier">
+80 256 m
+72 248 l
+</path>
+<path stroke="black" pen="heavier">
+88 256 m
+80 248 l
+</path>
+<path stroke="black" pen="heavier">
+96 256 m
+88 248 l
+</path>
+<path stroke="black" pen="heavier">
+104 256 m
+96 248 l
+</path>
+<path stroke="black" pen="heavier">
+112 256 m
+104 248 l
+</path>
+</group>
+<path matrix="0.866025 -0.5 0.5 0.866025 -181.755 42.3931" stroke="black" fill="white" pen="ultrafat">
+48 512 m
+48 464 l
+80 464 l
+80 512 l
+h
+</path>
+<path matrix="0.866025 -0.5 0.5 0.866025 -126.33 10.3931" stroke="black" fill="white" pen="ultrafat">
+48 512 m
+48 464 l
+80 464 l
+80 512 l
+h
+</path>
+<path stroke="black" pen="heavier">
+77.8564 456 m
+103.814 441.014 l
+</path>
+<path matrix="1 0 0 1 0 -16" stroke="black" fill="white" pen="ultrafat">
+16 0 0 16 64 480 e
+</path>
+<group layer="input" matrix="1 0 0 1 -25.7231 -432">
+<path stroke="red" pen="fat">
+248 808 m
+264 792 l
+</path>
+<path stroke="red" pen="fat">
+248 792 m
+264 808 l
+</path>
+</group>
+<path stroke="red" pen="fat" arrow="normal/normal" rarrow="normal/normal">
+248 368 m
+248 464 l
+</path>
+<path stroke="red" pen="fat" arrow="normal/normal" rarrow="normal/normal">
+268.81 814.753 m
+268.81 592 l
+</path>
+<path stroke="red" pen="fat" arrow="normal/normal" rarrow="normal/normal">
+64 504 m
+230.277 504 l
+</path>
+<path stroke="red" dash="dashed" pen="heavier">
+230.277 504 m
+230.277 368 l
+</path>
+<path stroke="red" dash="dashed" pen="heavier">
+248 368 m
+230.277 368 l
+</path>
+<path matrix="1 0 0 1 -19.1905 3.06906" stroke="red" dash="dashed" pen="heavier">
+288 811.684 m
+257.223 811.684 l
+</path>
+<text matrix="1 0 0 1 -27.1905 0.910831" transformations="translations" pos="296 704" stroke="red" type="label" width="7.165" height="6.177" depth="0" valign="baseline" size="Large" style="math">z</text>
+<text transformations="translations" pos="152 512" stroke="red" type="label" width="7.982" height="6.177" depth="0" valign="baseline" size="Large" style="math">x</text>
+<text transformations="translations" pos="256 416" stroke="red" type="label" width="7.364" height="6.176" depth="2.79" valign="baseline" size="Large" style="math">y</text>
+<path layer="sol" matrix="1 0 0 1 288 -256" stroke="blue" pen="heavier" arrow="normal/normal">
+110.829 704 m
+46.8292 0 0 46.8292 64 704 107.48 721.392 a
+</path>
+<text matrix="1 0 0 1 33.3892 17.4104" transformations="translations" pos="104 696" stroke="blue" type="label" width="15.041" height="6.919" depth="3.32" valign="baseline" style="math">\theta_{2_{-}}</text>
+<path matrix="1 0 0 1 288 -256" stroke="blue" pen="heavier">
+148.036 737.614 m
+215.56 764.624 l
+</path>
+<path matrix="1 0 0 1 288 -256" stroke="blue" pen="heavier" arrow="normal/normal">
+210.649 762.66 m
+67.436 0 0 67.436 148.036 737.614 203.843 775.472 a
+</path>
+<path stroke="blue" pen="heavier" arrow="normal/normal">
+104 464 m
+40 0 0 -40 64 464 98.641 444 a
+</path>
+<text transformations="translations" pos="104 472" stroke="blue" type="label" width="15.041" height="6.919" depth="3.32" valign="baseline" style="math">\theta_{1_-}</text>
+<text layer="contas" transformations="translations" pos="264 504" stroke="black" type="label" width="67.709" height="7.473" depth="2.49" valign="baseline" style="math">\theta_1 = \arctan{y/x}</text>
+<path layer="cotas" matrix="1 0 0 1 53.6702 -30.9865" stroke="black" dash="dashed" pen="heavier">
+52 443.215 m
+40.7112 423.663 l
+</path>
+<path layer="sol" stroke="purple" dash="dashed" pen="heavier">
+230.277 368 m
+206.988 327.663 l
+</path>
+<path stroke="purple" pen="fat" arrow="normal/normal" rarrow="normal/normal">
+94.3814 392.676 m
+206.988 327.663 l
+</path>
+<text matrix="1 0 0 1 24 -16" transformations="translations" pos="112 368" stroke="purple" type="label" width="12.034" height="6.812" depth="1.49" valign="baseline" style="math">R_1</text>
+<text matrix="1 0 0 1 7.35156 5.90485" transformations="translations" pos="160 688" stroke="purple" type="label" width="12.034" height="6.812" depth="1.49" valign="baseline" style="math">R_1</text>
+<text matrix="1 0 0 1 -44.2897 50.7994" transformations="translations" pos="160 688" stroke="purple" type="label" width="12.034" height="6.812" depth="1.49" valign="baseline" style="math">R_2</text>
+<text matrix="1 0 0 1 79.9721 48.3567" transformations="translations" pos="160 688" stroke="purple" type="label" width="12.034" height="6.812" depth="1.49" valign="baseline" style="math">R_3</text>
+<text layer="contas" matrix="1 0 0 1 104 238.456" transformations="translations" pos="216 552" stroke="purple" type="label" width="92.225" height="9.544" depth="2.81" valign="baseline" style="math">R_1 = \sqrt{x^2 + y^2} - D_0</text>
+<path layer="sol" matrix="1 0 0 1 288 -256" stroke="violet" pen="heavier">
+127.536 729.414 m
+68.43 0 0 68.43 64 704 123.774 737.312 a
+</path>
+<text matrix="1 0 0 1 274.374 -241.997" transformations="translations" pos="120 744" stroke="violet" type="label" width="10.917" height="6.926" depth="1.93" valign="baseline" style="math">\phi 1</text>
+<text layer="contas" matrix="1 0 0 1 -16 31.7281" transformations="translations" pos="336 744" stroke="purple" type="label" width="53.815" height="6.812" depth="1.49" valign="baseline" style="math">R_3 = z - L_1</text>
+<text layer="cotas" matrix="0 1 -1 0 692.553 575.136" pos="48 656" stroke="black" type="label" width="39.477" height="6.812" depth="1.49" valign="baseline" style="math">L_1 = 495</text>
+<text matrix="0.707107 0.707107 -0.707107 0.707107 533.806 166.758" pos="88 728" stroke="black" type="label" width="44.458" height="6.812" depth="1.49" valign="baseline" style="math">L_2 = 1095</text>
+<text matrix="0.97055 0.240901 -0.240901 0.97055 152.133 6.02338" pos="192 784" stroke="black" type="label" width="71.579" height="6.812" depth="1.49" valign="baseline" style="math">L_3 = 1270 + 135</text>
+<text layer="contas" matrix="1 0 0 1 -16 31.6683" transformations="translations" pos="336 728" stroke="purple" type="label" width="71.678" height="9.464" depth="2.89" valign="baseline" style="math">R_2 = \sqrt{R_1^2 + R_3^2}</text>
+<path layer="sol" matrix="1 0 0 1 288 -256" stroke="violet" pen="heavier">
+125.359 704 m
+61.3588 0 0 61.3588 64 704 117.597 733.87 a
+</path>
+<text matrix="1 0 0 1 292.975 -319.65" transformations="translations" pos="120 744" stroke="violet" type="label" width="10.917" height="6.926" depth="1.93" valign="baseline" style="math">\phi 2</text>
+<path matrix="1 0 0 1 288 -256" stroke="violet" pen="heavier" rarrow="normal/normal">
+123.774 737.312 m
+68.43 0 0 68.43 64 704 109.417 755.186 a
+</path>
+<path matrix="1 0 0 1 288 -256" stroke="violet" pen="heavier" rarrow="normal/normal">
+125.359 704 m
+61.3588 0 0 -61.3588 64 704 122.417 685.229 a
+</path>
+<text layer="contas" matrix="1 0 0 1 -17.2842 26.5543" transformations="translations" pos="337.284 703.683" stroke="black" type="label" width="81.048" height="7.473" depth="2.49" valign="baseline" style="math">\phi_2 = \arccos{R_1/R_2}</text>
+<text matrix="1 0 0 1 -16.8941 60.1788" transformations="translations" pos="336.894 684.568" stroke="black" type="label" width="55.417" height="6.926" depth="1.93" valign="baseline" style="math">\theta_2 = \phi_2 - \phi_1</text>
+<text matrix="1 0 0 1 -16.1138 26.0609" transformations="translations" pos="336.114 688.469" stroke="purple" type="label" width="139.753" height="8.112" depth="2.47" valign="baseline" style="math">L_3^2 = R_2^2 + L_2^2 - 2\times L_2 R_2 \cos{\phi_1}</text>
+<text matrix="1 0 0 1 -16.1138 7.18602" transformations="translations" pos="336.114 688.469" stroke="black" type="label" width="95.477" height="11.299" depth="4.43" valign="baseline" style="math">\phi_1 = \arccos{\frac{L_3^2 - R_2^2 - L_2^2}{- 2\times L_2 R_2}}</text>
+<path layer="sol" matrix="1 0 0 1 288 -256" stroke="violet" pen="heavier">
+137.496 733.399 m
+11.3516 0 0 -11.3516 148.036 737.614 157.43 743.987 a
+</path>
+<text matrix="1 0 0 1 311.126 -272.508" transformations="translations" pos="120 744" stroke="violet" type="label" width="10.917" height="6.926" depth="1.93" valign="baseline" style="math">\phi 3</text>
+<text layer="contas" matrix="1 0 0 1 -17.84 23.1546" transformations="translations" pos="337.84 656.038" stroke="black" type="label" width="81.629" height="6.926" depth="1.93" valign="baseline" style="math">\theta_3 = 180 - \phi_3 + \theta_a</text>
+<text matrix="1 0 0 1 -16.1138 -39.4926" transformations="translations" pos="336.114 688.469" stroke="purple" type="label" width="138.968" height="8.112" depth="2.47" valign="baseline" style="math">R_2^2 = L_2^2 + L_3^2 - 2\times L_2 L_3 \cos{\phi_3}</text>
+<text matrix="1 0 0 1 -16.1138 -58.3675" transformations="translations" pos="336.114 688.469" stroke="black" type="label" width="95.477" height="11.299" depth="4.43" valign="baseline" style="math">\phi_3 = \arccos{\frac{R_2^2 - L_2^2 - L_3^2}{- 2\times L_2 L_3}}</text>
+<group layer="manip">
+<path stroke="black" pen="heavier">
+186.952 393.014 m
+230.277 368 l
+</path>
+<use matrix="0.866025 -0.5 0.5 0.866025 -231.426 80.3078" name="mark/disk(sx)" pos="256 480" size="large" stroke="black"/>
+</group>
+<path stroke="black" pen="heavier">
+129.67 453.798 m
+135.412 463.744 l
+190.838 431.744 l
+185.096 421.798 l
+</path>
+<group layer="eixos">
+<text matrix="1 0 0 1 16.0284 -28.9015" transformations="translations" pos="304 608" stroke="darkcyan" type="label" width="12.786" height="9.803" depth="0" valign="baseline" size="Large" style="math">X</text>
+<text matrix="1 0 0 1 -5.3225 -16" transformations="translations" pos="64 832" stroke="darkcyan" type="label" width="10.645" height="9.803" depth="0" valign="baseline" size="Large" style="math">Z</text>
+<path stroke="darkcyan" dash="dashed" pen="fat">
+64 592 m
+336 592 l
+</path>
+<path matrix="1 0 0 1 0 -16" stroke="darkcyan" dash="dashed" pen="fat">
+64 576 m
+64 832 l
+</path>
+</group>
+<path layer="cotas" stroke="black" dash="dashed" pen="heavier">
+56 450.144 m
+40.7112 423.663 l
+</path>
+<path stroke="black" pen="fat" arrow="normal/normal" rarrow="normal/normal">
+94.3814 392.676 m
+40.7112 423.663 l
+</path>
+<text matrix="1 0 0 1 -56 24" transformations="translations" pos="112 368" stroke="black" type="label" width="12.718" height="6.812" depth="1.49" valign="baseline" style="math">D_0</text>
+<text matrix="1 0 0 1 -43.19 285.15" pos="112 368" stroke="black" type="label" width="40.945" height="6.812" depth="1.49" valign="baseline" style="math">D_0 = 175</text>
+<path layer="sol" matrix="1 0 0 1 288 -256" stroke="purple" dash="dashed" pen="fat">
+64 704 m
+148.036 737.614 l
+257.223 811.684 l
+</path>
+<path matrix="1 0 0 1 288 -256" stroke="purple" dash="dashed" pen="fat">
+64 704 m
+257.223 811.684 l
+257.223 704 l
+64 704 l
+</path>
+<path matrix="1 0 0 1 288 -256" stroke="purple" pen="fat">
+257.223 704 m
+257.223 712 l
+248 712 l
+248 704 l
+h
+</path>
+<use matrix="1 0 0 1 288 -256" name="mark/disk(sx)" pos="252.611 708" size="normal" stroke="purple"/>
+<path layer="cotas" stroke="black" dash="dashed" pen="heavier">
+96 704 m
+32 704 l
+</path>
+<path stroke="black" pen="fat" arrow="normal/normal" rarrow="normal/normal">
+40 704 m
+40 592 l
+</path>
+<path stroke="black" pen="fat" arrow="normal/normal" rarrow="normal/normal">
+64 664 m
+96 664 l
+</path>
+<path stroke="black" dash="dashed" pen="heavier">
+96 704 m
+72 728 l
+</path>
+<path stroke="black" dash="dashed" pen="heavier">
+152.569 760.569 m
+128.569 784.569 l
+</path>
+<path stroke="black" pen="fat" arrow="normal/normal" rarrow="normal/normal">
+72 728 m
+128.569 784.569 l
+</path>
+<path stroke="black" dash="dashed" pen="heavier">
+152.569 760.569 m
+190.956 770.097 l
+</path>
+<path stroke="black" pen="fat" arrow="normal/normal" rarrow="normal/normal">
+190.956 770.097 m
+183.247 801.154 l
+</path>
+<text matrix="0.240901 -0.97055 0.97055 0.240901 -194.065 821.195" pos="112 368" stroke="black" type="label" width="40.945" height="6.812" depth="1.49" valign="baseline" style="math">D_1 = 175</text>
+<path stroke="black" dash="dashed" pen="heavier">
+144.86 791.626 m
+137.799 820.071 l
+</path>
+<path matrix="1 0 0 1 93.1728 23.1265" stroke="black" dash="dashed" pen="heavier">
+144.86 791.626 m
+137.799 820.071 l
+</path>
+<path stroke="black" pen="fat" arrow="normal/normal" rarrow="normal/normal">
+140.957 807.35 m
+234.13 830.476 l
+</path>
+<path stroke="black" dash="dashed" pen="heavier">
+96 664 m
+96 682.777 l
+</path>
+<group layer="manip">
+<path matrix="0.986971 -0.160896 0.160896 0.986971 -59.0622 357.366" stroke="black" fill="white" pen="ultrafat">
+16 0 0 16 144 432 e
+</path>
+<group matrix="0.97055 0.240901 -0.240901 0.97055 248.262 -23.4689">
+<path stroke="black" pen="heavier">
+96 800 m
+96 816 l
+192 816 l
+</path>
+<use matrix="0.970143 -0.242536 0.242536 0.970143 -184.415 431.824" name="mark/disk(sx)" pos="272 464" size="large" stroke="black"/>
+</group>
+</group>
+<group>
+<path matrix="0.371391 -0.928477 0.928477 0.371391 -275.391 641.606" stroke="black" fill="white" pen="ultrafat">
+16 0 0 16 80 368 e
+</path>
+<path matrix="0.707107 -0.707107 0.707107 0.707107 -469.685 274.079" stroke="black" pen="heavier">
+96 720 m
+96 768 l
+</path>
+</group>
+<group>
+<path matrix="1 0 0 1 -16 336" stroke="black" fill="white" pen="ultrafat">
+64 256 m
+64 304 l
+96 304 l
+96 256 l
+h
+</path>
+<path stroke="black" pen="heavier">
+64 640 m
+64 682.777 l
+96 682.777 l
+96 688 l
+</path>
+</group>
+<path layer="sol" stroke="blue">
+152.569 760.569 m
+178.78 786.78 l
+</path>
+<path stroke="blue">
+181.372 767.718 m
+29.6779 0 0 29.6779 152.569 760.569 173.554 781.554 a
+</path>
+<text matrix="1 0 0 1 -7.78536 13.631" transformations="translations" pos="184 744" stroke="blue" type="label" width="15.041" height="6.919" depth="3.32" valign="baseline" style="math">\theta_{3_{-}}</text>
+<path stroke="blue">
+135.213 704 m
+39.2126 0 0 39.2126 96 704 123.727 731.727 a
+</path>
+<path stroke="purple" dash="dashed" pen="fat">
+96 704 m
+238.032 814.753 l
+238.032 704 l
+96 704 l
+</path>
+<path stroke="blue">
+152.569 760.569 m
+221.792 777.751 l
+</path>
+<path stroke="orange" dash="dashed" pen="fat">
+96 704 m
+152.569 760.569 l
+238.032 814.753 l
+</path>
+<text matrix="1 0 0 1 30.4917 39.872" transformations="translations" pos="184 744" stroke="blue" type="label" width="9.496" height="6.923" depth="1.49" valign="baseline" style="math">\theta_{a}</text>
+<text matrix="1 0 0 1 171.809 -145.615" transformations="translations" pos="148.191 810.299" stroke="purple" type="label" width="81.09" height="7.473" depth="2.49" valign="baseline" style="math">\theta_a = \arctan{D_1/L_3}</text>
+<path stroke="blue">
+215.005 776.066 m
+64.331 0 0 64.331 152.569 760.569 206.9 795.015 a
+</path>
+<path stroke="blue">
+96 704 m
+96 746.777 l
+</path>
+<path stroke="blue">
+96 730.353 m
+26.3528 0 0 -26.3528 96 704 114.634 722.634 a
+</path>
+</page>
+<page>
+<layer name="eixos" edit="no"/>
+<layer name="robo"/>
+<layer name="setp"/>
+<layer name="sol"/>
+<view layers="eixos robo setp sol" active="sol"/>
+<path layer="eixos" stroke="black">
+0 728 m
+0 224 l
+588 224 l
+</path>
+<path matrix="1 0 0 1 -56 -280" stroke="black">
+196 476 m
+196 532 l
+</path>
+<path matrix="1 0 0 1 -56 -280" stroke="black">
+336 476 m
+336 532 l
+</path>
+<path matrix="1 0 0 1 -56 -280" stroke="black">
+476 532 m
+476 476 l
+</path>
+<text matrix="1 0 0 1 -76 -280" transformations="translations" pos="196 448" stroke="black" type="label" width="40" height="11.097" depth="0" valign="baseline" size="LARGE" style="math">0.5\;m</text>
+<text matrix="1 0 0 1 64 -280" transformations="translations" pos="196 448" stroke="black" type="label" width="40" height="11.097" depth="0" valign="baseline" size="LARGE" style="math">1.0\;m</text>
+<text matrix="1 0 0 1 204 -280" transformations="translations" pos="196 448" stroke="black" type="label" width="40" height="11.097" depth="0" valign="baseline" size="LARGE" style="math">1.5\;m</text>
+<text matrix="1 0 0 1 204 -280" transformations="translations" pos="196 448" stroke="black" type="label" width="40" height="11.097" depth="0" valign="baseline" size="LARGE" style="math">1.5\;m</text>
+<path matrix="0 1 -1 0 504 168" stroke="black">
+196 476 m
+196 532 l
+</path>
+<path matrix="0 1 -1 0 504 168" stroke="black">
+336 476 m
+336 532 l
+</path>
+<path matrix="0 1 -1 0 504 168" stroke="black">
+476 532 m
+476 476 l
+</path>
+<text matrix="0 1 -1 0 380 168" transformations="translations" pos="196 448" stroke="black" type="label" width="40" height="11.097" depth="0" valign="baseline" size="LARGE" style="math">0.5\;m</text>
+<text matrix="0 1 -1 0 380 308" transformations="translations" pos="196 448" stroke="black" type="label" width="40" height="11.097" depth="0" valign="baseline" size="LARGE" style="math">1.0\;m</text>
+<text matrix="0 1 -1 0 380 448" transformations="translations" pos="196 448" stroke="black" type="label" width="40" height="11.097" depth="0" valign="baseline" size="LARGE" style="math">1.5\;m</text>
+<path layer="robo" matrix="1 0 0 1 -84 0" stroke="black" pen="ultrafat">
+56 280 m
+56 224 l
+112 224 l
+112 280 l
+h
+</path>
+<path matrix="1 0 0 1 -84 0" stroke="black" pen="ultrafat">
+84 280 m
+84 336 l
+140 336 l
+140 336 l
+</path>
+<use layer="setp" matrix="1 0 0 1 56 0" name="mark/disk(sx)" pos="504 644" size="large" stroke="red"/>
+<path layer="sol" stroke="purple" dash="dashed" pen="ultrafat">
+56 364 m
+560 644 l
+560 364 l
+56 364 l
+</path>
+<path stroke="gold" dash="dashed" pen="ultrafat">
+56 364 m
+181.22 614.44 l
+560 644 l
+56 364 l
+</path>
+<text matrix="1 0 0 1 91.3516 -358.095" transformations="translations" pos="160 688" stroke="purple" type="label" width="19.182" height="11.766" depth="2.58" valign="baseline" size="LARGE" style="math">R_1</text>
+<text matrix="1 0 0 1 100.818 -195.766" transformations="translations" pos="160 688" stroke="purple" type="label" width="19.182" height="11.766" depth="2.58" valign="baseline" size="LARGE" style="math">R_2</text>
+<text matrix="1 0 0 1 400 -212" transformations="translations" pos="160 688" stroke="purple" type="label" width="19.182" height="11.766" depth="2.58" valign="baseline" size="LARGE" style="math">R_3</text>
+<group layer="robo" matrix="0.894427 -0.447214 0.447214 0.894427 -232.006 101.038">
+<path stroke="black" pen="ultrafat">
+28 0 0 28 140 364 e
+</path>
+<path stroke="black" pen="ultrafat">
+140 392 m
+140 616 l
+</path>
+</group>
+<group matrix="0.998203 0.0599153 -0.0599153 0.998203 80.0567 -36.7916">
+<path stroke="black" pen="ultrafat">
+28 0 0 28 140 644 e
+</path>
+<path stroke="black" pen="ultrafat">
+140 672 m
+140 700 l
+532 700 l
+</path>
+</group>
+<path layer="eixos" matrix="1 0 0 1 84 -280" stroke="black">
+476 532 m
+476 476 l
+</path>
+<text matrix="1 0 0 1 344 -280" transformations="translations" pos="196 448" stroke="black" type="label" width="40" height="11.097" depth="0" valign="baseline" size="LARGE" style="math">2.0\;m</text>
+<path layer="sol" stroke="violet" pen="ultrafat">
+168 364 m
+112 0 0 112 56 364 153.906 418.392 a
+</path>
+<text transformations="translations" pos="168 392" stroke="violet" type="label" width="16.328" height="11.953" depth="3.35" valign="baseline" size="LARGE" style="math">\phi_2
+</text>
+<path stroke="violet" pen="ultrafat">
+171.821 428.345 m
+132.494 0 0 132.494 56 364 122.247 478.743 a
+</path>
+<text transformations="translations" pos="140 476" stroke="violet" type="label" width="16.328" height="11.953" depth="3.35" valign="baseline" size="LARGE" style="math">\phi_1</text>
+<text layer="robo" transformations="translations" pos="84 504" stroke="black" type="label" width="17.82" height="11.766" depth="2.58" valign="baseline" size="LARGE" style="math">L_2
+</text>
+<text transformations="translations" pos="336 672" stroke="black" type="label" width="17.82" height="11.766" depth="2.58" valign="baseline" size="LARGE" style="math">L_3</text>
+<text matrix="1 0 0 1 -28 28" transformations="translations" pos="56 280" stroke="black" type="label" width="17.82" height="11.766" depth="2.58" valign="baseline" size="LARGE" style="math">L_1
+</text>
+<path matrix="1 0 0 1 -14.7802 7.9525" stroke="blue" pen="heavier">
+83.0533 606.487 m
+409.414 606.487 l
+</path>
+<path matrix="0.998203 0.0599153 -0.0599153 0.998203 21.9098 -2.70132" stroke="blue" pen="heavier">
+196 606.487 m
+246.358 693.709 l
+</path>
+<path layer="sol" matrix="1 0 0 1 -14.7802 7.9525" stroke="violet" pen="ultrafat">
+265.33 613.632 m
+69.6976 0 0 -69.6976 196 606.487 161.151 546.127 a
+</path>
+<text matrix="1 0 0 1 69.2198 91.9525" transformations="translations" pos="140 476" stroke="violet" type="label" width="16.328" height="11.953" depth="3.35" valign="baseline" size="LARGE" style="math">\phi_3</text>
+<path layer="robo" stroke="blue" pen="heavier">
+233.391 618.511 m
+53.7942 0 0 53.7942 179.808 613.748 204.715 661.429 a
+</path>
+<path layer="sol" stroke="gold" pen="heavier">
+181.22 614.44 m
+560 644 l
+</path>
+</page>
+</ipe>

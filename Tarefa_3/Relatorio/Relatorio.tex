@@ -1,0 +1,255 @@
+\documentclass[a4paper]{article}
+\usepackage[inner=2.0cm,outer=2.0cm,top=1.5cm,bottom=2.0cm]{geometry}
+\usepackage{setspace}
+\usepackage[portuguese]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{rotating}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{indentfirst}
+\usepackage[normalem]{ulem}
+\usepackage{enumitem}
+\usepackage[rgb]{xcolor}
+\usepackage[colorlinks=true, urlcolor=blue, linkcolor=blue, citecolor=blue]{hyperref}
+\newcommand{\stkout}[1]{\ifmmode\text{\sout{\ensuremath{#1}}}\else\sout{#1}\fi}
+%%
+\usepackage{listings}
+\usepackage{color}
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\lstset{frame=tb,
+language=c++,
+aboveskip=3mm,
+belowskip=3mm,
+showstringspaces=false,
+columns=flexible,
+basicstyle={\small\ttfamily},
+numbers=left,
+numberstyle=\tiny\color{gray},
+keywordstyle=\color{blue},
+commentstyle=\color{dkgreen},
+stringstyle=\color{mauve},
+breaklines=true,
+breakatwhitespace=true,
+tabsize=4,
+frame=shadowbox,
+literate={á}{{\'a}}1 {ã}{{\~a}}1 {é}{{\'e}}1 {ç}{\c{c}}1 {í}{\'i}1 {ê}{\^e}1
+{ú}{\'u}1 {ô}{\^{o}}1 {Í}{\'{I}}1 {ó}{\'{o}}1 {â}{\^{a}}1 {Â}{\^{A}}1 {à}{\`{a}}1
+{õ}{{\~o}}1,
+}
+%%
+\newcommand{\homework}[5]{\pagestyle{myheadings}
+\thispagestyle{plain}
+\newpage
+\setcounter{page}{1}
+\noindent
+\begin{center}
+\framebox{\vbox{\vspace{2mm}
+\hbox to 6.28in {{\bf PEL 215 Robótica Móvel \hfill {\small (#2)}} }
+\vspace{6mm}
+\hbox to 6.28in {{\large \hfill #1  \hfill} }
+\vspace{6mm}
+\hbox to 6.28in {{\it Professor: {\rm #3}} \hfill Nome: {\rm  #4}, RA: {\rm #5}}
+\vspace{2mm}}}
+\end{center}
+\markboth{#1}{#1}
+\vspace*{4mm}}
+%%
+\hypersetup{pdfauthor={Leonardo Costa},
+            pdftitle={},
+            pdfkeywords={},
+            pdfcreator={PDFLaTeX},
+            pdfproducer={PDFLaTeX}}
+%%
+
+\begin{document}
+\homework{Tarefa \#3 SLAM}{Data: \today}
+{Prof.~Dr.~Flavio Tonidandel} %% Professor
+{Leonardo da Silva Costa}{12.13.06--5}
+
+\section{Introdução}
+
+Esta tarefa tem como objetivo fazer com que o robô mapeie o ambiente de forma
+autônoma. O ambiente é o mesmo da Tarefa 1, ou seja, um quadrado de $10 \times
+10\;m$ com 8 barris distribuídos aleatoriamente.
+
+Para fazer o mapeamento as únicas informações disponíveis são:
+
+\begin{itemize}
+    \item Pose do robô: $x_t = (x_r, y_r, \theta_r)$, que é a posição do robô
+        no campo.
+    \item Pose dos sensores de distância: $z_t = (A_n,
+        \theta_{s_n}),\;n=[0,1,2\cdots 15]$, que é o valor da leitura do sensor
+        e a sua posição angular em relação ao robô.
+\end{itemize}
+
+Tudo isso está ilustrado na Figura~\ref{fig:pose}.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Pose do robô e do sensor.}\label{fig:pose}
+    \includegraphics[width=0.4\linewidth]{./Imagens/pose.eps}
+\end{figure}
+
+\section{Estratégia}
+
+Já que o robô também tem que evitar colidir com os obstáculos no ambiente, todo
+o código da Tarefa 1 foi reaproveitado. Dessa forma, só foi necessário se
+preocupar com o mapeamento. Além disso, desde a Tarefa 1 os sensores já eram
+modelados como vetores, o que é muito útil agora que é necessário saber em
+qual direção está sendo feita uma medida.
+
+\subsection{Modelagem dos sensores}
+
+Uma coisa que foi necessária adicionar ao comportamento do sensor foi a
+determinação da probabilidade de ocupação de uma determinada posição dada a
+leitura atual do sensor.
+
+Essa probabilidade é calculada com base em uma curva do tipo visto na
+Figura~\ref{fig:prob_usom_laser}, para o sensor ultrassom e laser. Nesta
+atividade foi utilizado o sensor laser, por possuir um ruído menor e não ter o
+problema de refração.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Curva de probabilidade para o sensor ultrassom e laser.}\label{fig:prob_usom_laser}
+    \includegraphics[width=0.9\linewidth]{./Imagens/curvaProb.eps}
+\end{figure}
+
+Onde, $z$ é a medição atual do sensor e $d_1, d_2, d_3$ e $r$ são parâmetros de
+ajuste.
+
+Dessa forma, utilizando o sensor laser, para uma leitura de $0.75\;m$, uma
+célula à uma distância menor que $0.7\;m$ é considerada como livre ($P = 0.3$),
+caso seja utilizado um $r = 0.1$.
+
+Esse cálculo da distância da célula é feito a partir da projeção vetorial da
+posição da célula no vetor do sensor, como ilustrado na
+Figura~\ref{fig:dist_cel}. Ou seja, a distância da célula será o módulo de
+$\vec{b}$.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Cálculo da distância da célula.}\label{fig:dist_cel}
+    \includegraphics[width=0.4\linewidth]{./Imagens/proj.eps}
+\end{figure}
+
+Onde, $\vec{a}$ é o vetor do sensor, $\vec{c}$ é o vetor da posição da célula
+em relação ao robô e $\vec{b}$ é o vetor projeção. Essa conta é reaproveitada,
+pois antes de calcular a probabilidade de ocupação da célula, é necessário
+saber se a célula está ou não na reta do sensor, e isso é feito através da
+distância entre a reta e a célula, que é o módulo do vetor normal $\vec{n}$.
+
+\begin{align*}
+    \vec{c} = \vec{b} + \vec{n} \therefore \vec{n} = \vec{c} - \vec{b}
+\end{align*}
+
+\subsection{Determinando o campo de visão do sensor}
+
+Com a modelagem vetorial dos sensores fica bem simples de determinar o campo de
+visão e quais células estão sendo detectadas. O primeiro passo é obter o ângulo
+do sensor em relação ao ambiente ($\theta_{s_r}$), para isso, basta utilizar a
+Equação~\eqref{eq:ang_sensor}.
+
+\begin{align}
+    \theta_{s_r} = \theta_s - (90 - \theta_r) \label{eq:ang_sensor}
+\end{align}
+
+Agora, basta projetar as componentes $x$ e $y$ do vetor do sensor no mapa e
+determinar quais células dessa região passam pela reta do sensor. Isso pode ser
+visto na Figura~\ref{fig:reg_proj}.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Região da projeção do vetor do sensor.}\label{fig:reg_proj}
+    \includegraphics[width=0.4\linewidth]{./Imagens/perception.eps}
+\end{figure}
+
+Como dito anteriormente, as células que passam pela reta do sensor são aquelas
+em que a distância entre a célula e a reta ($\| \vec{n} \|$) é menor ou igual à
+um certo limiar. Durante os testes feitos, para um tamanho de célula de
+$0,1\;m$ o melhor limiar foi de $0$, ou seja, a célula deve estar praticamente
+em cima da reta.
+
+Esta escolha do limiar pode parecer um pouco conservadora, no entanto, devido
+aos arredondamentos quando se transforma o ambiente num \textit{grid}, se o
+limiar for muito alto, podem ocorrer casos em que uma célula ocupada pode ser
+percebida como livre, e então, sua probabilidade de ocupação vai diminuindo com
+o tempo.
+
+Enfim, utilizando esses cálculos apresentados até aqui, a aplicação do
+algoritmo de mapeamento fica trivial, basta que, sempre que o robô se mover
+seja calculada a percepção do sensor (Figura~\ref{fig:reg_proj}), seja
+determinado quais células estão na reta do sensor, fazer o cálculo da
+probabilidade de ocupação de cada célula e atualizar o \textit{log} de
+\textit{odds} da mesma.
+
+\section{Resultados}
+
+Nas
+Figuras~\ref{fig:inicio},~\ref{fig:2_min},~\ref{fig:5_min},~\ref{fig:10_min},~\ref{fig:20_min}
+e~\ref{fig:final}, é possível ver a evolução do mapeamento partindo do momento
+inicial e então após 2, 5, 10, 20 minutos e o mapa final, respectivamente. A
+bola vermelha representa o robô e as linhas azuis os sensores.
+
+\begin{figure}[!htb]
+    \begin{minipage}{0.5\linewidth}
+        \centering
+        \caption{Início do mapeamento.}\label{fig:inicio}
+        \includegraphics[width=\linewidth]{./Imagens/inicio}
+    \end{minipage}%
+    \begin{minipage}{0.5\linewidth}
+        \centering
+        \caption{Mapeamento após 2 minutos.}\label{fig:2_min}
+        \includegraphics[width=\linewidth]{./Imagens/2_min}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[!htb]
+    \begin{minipage}{0.5\linewidth}
+        \centering
+        \caption{Mapeamento após 5 minutos.}\label{fig:5_min}
+        \includegraphics[width=\linewidth]{./Imagens/5_min}
+    \end{minipage}%
+    \begin{minipage}{0.5\linewidth}
+        \centering
+        \caption{Mapeamento após 10 minutos.}\label{fig:10_min}
+        \includegraphics[width=\linewidth]{./Imagens/10_min}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[!htb]
+    \begin{minipage}{0.5\linewidth}
+        \centering
+        \caption{Mapeamento após 20 minutos.}\label{fig:20_min}
+        \includegraphics[width=\linewidth]{./Imagens/20_min}
+    \end{minipage}%
+    \begin{minipage}{0.5\linewidth}
+        \centering
+        \caption{Mapeamento final (após 1 hora).}\label{fig:final}
+        \includegraphics[width=\linewidth]{./Imagens/map_final_1h}
+    \end{minipage}
+\end{figure}
+
+\section{Código}
+
+Como dito na Introdução, grande parte do código utilizado nesta atividade vêm
+da Tarefa 1. O que foi adicionado foi: uma classe para modelar as células do
+mapa (linhas 455 a 547), uma classe para modelar o mapa (linhas 552 a 780) e a
+troca da classe do robô para usar a classe do supervisório (linhas 1043 a
+1085), que fornece a pose do robô. Também foram feitas algumas mudanças na
+classe do sensor (linhas 345 a 348 e 368 a 449). O resto do código é
+praticamente o mesmo da Tarefa 1.
+
+\lstinputlisting{../Simulacao/controllers/robotController/robotController.cpp}
+
+\section{Vídeo}
+
+Link para o vídeo no Youtube \url{https://www.youtube.com/watch?v=2ieJnEJg-Hw}.
+
+\end{document}

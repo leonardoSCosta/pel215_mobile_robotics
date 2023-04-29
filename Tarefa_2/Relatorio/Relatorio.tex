@@ -1,0 +1,121 @@
+\documentclass[a4paper]{article}
+\usepackage[inner=2.0cm,outer=2.0cm,top=1.5cm,bottom=2.0cm]{geometry}
+\usepackage{setspace}
+\usepackage[portuguese]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{rotating}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{indentfirst}
+\usepackage[normalem]{ulem}
+\usepackage{enumitem}
+\usepackage[rgb]{xcolor}
+\usepackage[colorlinks=true, urlcolor=blue, linkcolor=blue, citecolor=blue]{hyperref}
+\newcommand{\stkout}[1]{\ifmmode\text{\sout{\ensuremath{#1}}}\else\sout{#1}\fi}
+%%
+\usepackage{listings}
+\usepackage{color}
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\lstset{frame=tb, language=c++, aboveskip=3mm, belowskip=3mm,
+showstringspaces=false, columns=flexible, basicstyle={\small\ttfamily},
+numbers=left, numberstyle=\tiny\color{gray}, keywordstyle=\color{blue},
+commentstyle=\color{dkgreen}, stringstyle=\color{mauve}, breaklines=true,
+breakatwhitespace=true, tabsize=4, frame=shadowbox,
+literate={á}{{\'a}}1 {ã}{{\~a}}1 {é}{{\'e}}1 {ç}{\c{c}}1 {í}{\'\i}1 {ê}{\^e}1
+{ú}{\'u}1 {ô}{\^{o}}1 {Í}{\'{I}}1 {ó}{\'{o}}1 {â}{\^{a}}1 {Â}{\^{A}}1 {à}{\`{a}}1
+{õ}{{\~o}}1,
+}
+%%
+\newcommand{\homework}[5]{\pagestyle{myheadings}
+\thispagestyle{plain}
+\newpage
+\setcounter{page}{1}
+\noindent
+\begin{center}
+\framebox{\vbox{\vspace{2mm}
+\hbox to 6.28in {{\bf PEL 215 Robótica Móvel \hfill {\small (#2)}} }
+\vspace{6mm}
+\hbox to 6.28in {{\large \hfill #1  \hfill} }
+\vspace{6mm}
+\hbox to 6.28in {{\it Professor: {\rm #3}} \hfill Nome: {\rm  #4}, RA: {\rm #5}}
+\vspace{2mm}}}
+\end{center}
+\markboth{#1}{#1}
+\vspace*{4mm}}
+%%
+\hypersetup{pdfauthor={Leonardo Costa},
+            pdftitle={},
+            pdfkeywords={},
+            pdfcreator={PDFLaTeX},
+            pdfproducer={PDFLaTeX}}
+%%
+\begin{document}
+\homework{Tarefa \#2 Controle}{Data: \today}
+{Prof.\ Dr.\ Flavio Tonidandel} %% Professor
+{Leonardo da Silva Costa}{11.216.091--6}
+
+\section{Introdução}
+
+Esta tarefa tem como objetivo fazer com que o robô seja capaz de navegar pelo
+ambiente seguindo a parede externa do cenário, evitando a área demarcada em
+amarelo e cruzando as linhas amarelas tracejadas sem colidir com nenhum objeto.
+Para isso, foi utilizado um controlador Proporcional Integral Derivativo (PID)
+que foi sintonizado manualmente por tentativa e erro.
+
+\section{Estratégia}
+
+\subsection{Controlador}
+
+Por se tratar de um sistema bem simples, o controlador foi sintonizado por
+tentativa e erro com o objetivo de evitar que o robô oscile muito em torno do
+\textit{setpoint} desejado, mas que também não fique muito lento para responder
+à variações na variável controlada. O resultado obtido foi de:
+
+\begin{itemize}
+    \item $K_p = 0,03$
+    \item $K_i = 0,008$
+    \item $K_d = 0$
+\end{itemize}
+
+O termo derivativo não foi utilizado, pois não foi percebida nenhuma mudança
+significativa com a inclusão deste termo. Com esta configuração do controlador
+o robô é capaz de seguir a parede com pouca ou nenhuma oscilação em torno do
+\textit{setpoint} desejado. Tal oscilação também ocorre devido à pequenas
+variações presentes na leitura dos sensores de distância.
+
+Também é importante ressaltar que, para o termo integral foi utilizada uma
+janela de integração, isto é, só foram utilizadas as últimas $n$ amostras para
+o cálculo da integral, neste caso, $n = 15$.
+
+\subsection{Desvio dos obstáculos}
+
+De forma similar à primeira atividade o robô foi controlado por uma máquina de
+estados bem simples, onde só existem dois estados: \textbf{GO\_FORWARD} e
+\textbf{TURN\_LEFT}. No primeiro, o robô simplesmente vai para frente e vira de
+acordo com o esforço de controle do PID, no segundo, o robô detectou uma parede
+à frente e faz uma rotação de $90^\circ$ para a esquerda para desviar. Para
+detectar as colisões foram utilizados os sensores frontais \textbf{so3} e
+\textbf{so4}, por estarem mais à frente do robô.
+
+\section{Código}
+
+O código funciona de maneira bem simples, à todo instante os sensores são lidos
+e é feito o cálculo do esforço de controle para manter o robô na distância
+desejada da parede.
+
+Tudo foi dividido em duas classes, uma para a implementação do controlador PID,
+e outra para controlar o robô de forma geral.
+
+\lstinputlisting{../Simulacao/controllers/RobotController/RobotController.cpp}
+
+\section{Vídeo}
+
+Link para o vídeo no Youtube \url{https://www.youtube.com/watch?v=e6W3qpc-5dY}.
+
+\end{document}

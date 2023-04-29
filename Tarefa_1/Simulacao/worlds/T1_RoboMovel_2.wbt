@@ -1,0 +1,62 @@
+#VRML_SIM R2021b utf8
+WorldInfo {
+  coordinateSystem "NUE"
+}
+Viewpoint {
+  orientation 0.21919155108447672 -0.765226440065359 -0.6052962575120373 3.671117071729735
+  position 4.436146949193262 5.536267077336625 0.8794458105078713
+  follow "Pioneer 3-AT"
+  followType "None"
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 10 10
+  wallHeight 0.3
+}
+OilBarrel {
+  translation -1.63 0.44 1.94
+  name "oil barrel(1)"
+}
+OilBarrel {
+  translation 3.77 0.44 0.93
+  name "oil barrel(2)"
+}
+OilBarrel {
+  translation 3.26 0.44 2.32
+  name "oil barrel(3)"
+}
+OilBarrel {
+  translation 2.88 0.44 0.1
+  name "oil barrel(4)"
+}
+OilBarrel {
+  translation -3.21 0.44 0.35
+  name "oil barrel(5)"
+}
+OilBarrel {
+  translation -3.75 0.44 -2.33
+  name "oil barrel(6)"
+}
+OilBarrel {
+  translation 3.2 0.44 -3.82
+  name "oil barrel(7)"
+}
+OilBarrel {
+  translation -0.04 0.44 -0.51
+}
+Pioneer3at {
+  hidden position_0_0 4576.776537064932
+  hidden position_0_1 5102.602160079271
+  hidden position_0_2 4576.7086306620995
+  hidden position_0_3 5102.351946884909
+  hidden rotation_1 -0.44710335189011213 0.4470960939896669 -0.7747281300351819 1.8233203691554862
+  hidden rotation_2 0.40408259009382114 -0.4040812088672458 -0.8206312430217694 1.7672144718124991
+  hidden rotation_3 -0.42547663769583743 0.4254695215936916 -0.7987147907544223 1.7936873890041505
+  hidden rotation_4 0.4820851378670163 -0.48208264736880285 -0.7315669763963012 1.8784061909936627
+  translation 3.52941 -0.00191404 1.59648
+  rotation -0.40529495478104177 -0.6397459286232309 -0.6530399271400128 2.33096
+  controller "robotController"
+}

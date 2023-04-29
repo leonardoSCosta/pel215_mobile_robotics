@@ -1,0 +1,191 @@
+\documentclass[a4paper]{article}
+\usepackage[inner=2.0cm,outer=2.0cm,top=1.5cm,bottom=2.0cm]{geometry}
+\usepackage{setspace}
+\usepackage[portuguese]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{rotating}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{indentfirst}
+\usepackage[normalem]{ulem}
+\usepackage{enumitem}
+\usepackage[rgb]{xcolor}
+\usepackage[colorlinks=true, urlcolor=blue, linkcolor=blue, citecolor=blue]{hyperref}
+\newcommand{\stkout}[1]{\ifmmode\text{\sout{\ensuremath{#1}}}\else\sout{#1}\fi}
+%%
+\usepackage{listings}
+\usepackage{color}
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\lstset{frame=tb,
+language=c++,
+aboveskip=3mm,
+belowskip=3mm,
+showstringspaces=false,
+columns=flexible,
+basicstyle={\small\ttfamily},
+numbers=left,
+numberstyle=\tiny\color{gray},
+keywordstyle=\color{blue},
+commentstyle=\color{dkgreen},
+stringstyle=\color{mauve},
+breaklines=true,
+breakatwhitespace=true,
+tabsize=4,
+frame=shadowbox,
+literate={á}{{\'a}}1 {ã}{{\~a}}1 {é}{{\'e}}1 {ç}{\c{c}}1 {í}{\'i}1 {ê}{\^e}1
+{ú}{\'u}1 {ô}{\^{o}}1 {Í}{\'{I}}1 {ó}{\'{o}}1 {â}{\^{a}}1 {Â}{\^{A}}1 {à}{\`{a}}1
+{õ}{{\~o}}1,
+}
+%%
+\newcommand{\homework}[5]{\pagestyle{myheadings}
+\thispagestyle{plain}
+\newpage
+\setcounter{page}{1}
+\noindent
+\begin{center}
+\framebox{\vbox{\vspace{2mm}
+\hbox to 6.28in {{\bf PEL 215 Robótica Móvel \hfill {\small (#2)}} }
+\vspace{6mm}
+\hbox to 6.28in {{\large \hfill #1  \hfill} }
+\vspace{6mm}
+\hbox to 6.28in {{\it Professor: {\rm #3}} \hfill Nome: {\rm  #4}, RA: {\rm #5}}
+\vspace{2mm}}}
+\end{center}
+\markboth{#1}{#1}
+\vspace*{4mm}}
+%%
+\hypersetup{pdfauthor={Leonardo Costa},
+            pdftitle={},
+            pdfkeywords={},
+            pdfcreator={PDFLaTeX},
+            pdfproducer={PDFLaTeX}}
+%%
+
+\begin{document}
+\homework{Tarefa \#4 Manipuladores --- Cinemática Inversa}{Data: \today}
+{Prof.~Dr.~Flavio Tonidandel} %% Professor
+{Leonardo da Silva Costa}{12.13.06--5}
+
+\section{Introdução}
+
+Esta tarefa tem como objetivo encontrar e implementar as equações da cinemática
+inversa de um robô manipulador.
+
+O robô escolhido foi o IPR-HD6M180 que pode ser visto na Figura~\ref{fig:ipr}.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Manipulador utilizado.}\label{fig:ipr}
+    \includegraphics[width=0.4\linewidth]{./Imagens/ipr}
+\end{figure}
+
+\section{Estratégia}
+
+O procedimento para encontrar as equações da cinemática inversa foi bem
+parecido com o que foi apresentado em aula, no entanto, este manipulador tem
+uma particularidade, ele possui uma cinemática redundante, isto é, ele possui
+mais graus de liberdade do que o necessário para atingir qualquer posição no
+espaço, isso faz com que as contas fiquem mais complicadas. Para simplificar, a
+orientação da junta 2 (\textit{upperarm}) foi fixada para sempre estar na
+direção do ponto de destino.
+
+O esquema feito para extrair as equações pode ser visto na
+Figura~\ref{fig:inversa}.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Diagrama para extração das equações da cinemática
+    inversa.}\label{fig:inversa}
+    \includegraphics[width=\linewidth]{./Imagens/contas}
+\end{figure}
+
+O primeiro passo foi obter o ângulo $\theta_1$, que pode ser visto na
+Equação~\eqref{eq:theta1}.
+
+\begin{equation}
+    \theta_1 = \arctan y/x \label{eq:theta1}
+\end{equation}
+
+Após isso, é necessário obter o ângulo $\phi_1$, que está diretamente
+relacionado com o ângulo $\theta_2$, isso pode ser visto nas
+Equações~\eqref{eq:phi1} e~\eqref{eq:theta2}.
+
+\begin{align}
+    \phi_1 &= \arctan{\frac{z-L_1}{R_1}}\label{eq:phi1} \\
+    \theta_2 &= - (120 - \phi_1)\label{eq:theta2}
+\end{align}
+
+Onde, $x, y, z$ são as coordenadas da posição desejada, $L_1 = 190\;mm$ é o
+tamanho do elo 1 e $R_1 = \sqrt{x^2+y^2}$. O ângulo $\theta_2$ é negativo
+devido à forma como o modelo do robô foi construído no webots.
+
+Então, ao obter o ângulo $\phi_2$ é possível encontrar o $\theta_3$, isso pode
+ser visto nas Equações~\eqref{eq:phi2},~\eqref{eq:Ra} e~\eqref{eq:theta3}.
+
+\begin{align}
+    \phi_2 &= \arccos{\frac{L_4^2 - R_a^2 - L_3^2}{-2 R_a L_3}}\label{eq:phi2} \\
+    R_a &= \sqrt{\left(R_1 - \left[L_2\cos \phi_1\right] \right)^2 + \left(z-L_1 - L_2\sin \phi_1\right)^2} \label{eq:Ra} \\
+    50 &+ \theta_3 + \phi_2 = 180 \rightarrow \theta_3 = 130 - \phi_2 \label{eq:theta3}
+\end{align}
+
+Onde, $L_2 = 190\;mm, L_3 = 139\;mm$ e $L_4 = 273,4\;mm$ são os tamanhos dos
+elos 2, 3 e 4, respectivamente.
+
+Agora basta calcular o ângulo $\phi_3$ para encontrar o $\theta_4$, isso pode
+ser visto nas Equações~\eqref{eq:phi3} e~\eqref{eq:theta4}.
+
+\begin{align}
+    \phi_3 &= \arccos{\frac{R_a^2 - L_4^2 - L_3^2}{-2 L_4 L_3}} \label{eq:phi3} \\
+    \phi_3 &= 40 + \theta_4 \rightarrow \theta_4 = - (\phi_3 - 40) \label{eq:theta4}
+\end{align}
+
+O ângulo $\theta_4$ é negativo pelo mesmo motivo que o ângulo $\theta_2$.
+
+Dessa forma, a cinemática inversa pode ser vista nas
+Equações~\eqref{eq:t_1},~\eqref{eq:t_2},~\eqref{eq:t_3} e~\eqref{eq:t_4}.
+
+\begin{align}
+    \theta_1 &= \arctan y/x \label{eq:t_1}\\
+    \theta_2 &= - (120 - \phi_1)\label{eq:t_2}\\
+    \theta_3 &= 130 - \phi_2 \label{eq:t_3}\\
+    \theta_4 &=  - (\phi_3 - 40) \label{eq:t_4}
+\end{align}
+
+As posições que o manipulador deve ir são: $P_1 = [0,3; 0,3; 0,15]\;m,
+P_2=[-0,5; 0,1; 0,33]\;m$ e $P_3 = [0; -0,35; 0,55]\;m$. No ambiente do webots
+existe uma bolinha laranja nessas posições, dessa forma, assim que o
+manipulador chegar nelas, ele deve derrubá-las ou tocá-las. Na
+Figura~\ref{fig:bolas} é possível ver a posição das bolinhas. Note que, o eixo
+$x$ considerado é o mesmo do webots, mas, o eixo $y$ considerado é igual ao
+$-z$ do webots, e o eixo $z$ considerado é o eixo $y$ do webots.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Posição das bolas.}\label{fig:bolas}
+    \includegraphics[width=0.3\linewidth]{./Imagens/ball_pos}
+\end{figure}
+
+Existe um pequeno erro no posicionamento, mas isso ocorre provavelmente devido
+à diferenças nos valores reais dos tamanhos dos elos, assim como em alguns
+ângulos fixos do robô (os ângulo de $30^\circ,50^\circ$ e $40^\circ$ da
+Figura~\ref{fig:inversa}).
+
+A garra foi deixada aberta em todos os momentos para visualizar melhor a
+posição do manipulador, dado que foi considerado que a posição final é o centro
+da garra.
+
+\section{Código}
+
+\lstinputlisting{../Simulacao/controllers/armController/armController.cpp}
+
+\section{Vídeo}
+
+Link para o vídeo no Youtube \url{https://www.youtube.com/watch?v=-kEkylA5XUQ}.
+
+\end{document}

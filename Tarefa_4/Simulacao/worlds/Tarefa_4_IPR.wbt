@@ -1,0 +1,52 @@
+#VRML_SIM R2021b utf8
+WorldInfo {
+  coordinateSystem "NUE"
+}
+Viewpoint {
+  orientation 0.8680208668055341 0.4574968561602458 0.19296735836317055 5.378543272868633
+  position -0.5841567563420808 1.3963772906980152 0.9509520786632718
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 1.2 1.2
+  floorTileSize 0.6 0.6
+}
+IprHd6m180 {
+  translation 0 0 0
+  rotation 0 1 0 -0.13030030610042528
+  controller "armController"
+}
+SolidBox {
+  translation 0.3 0.026 -0.3
+  size 0.05 0.05 0.05
+}
+SolidBox {
+  translation -0.5 0.2 -0.1
+  name "box(1)"
+  size 0.05 0.05 0.05
+}
+SolidBox {
+  translation 0 0.4 0.4
+  name "box(2)"
+  size 0.05 0.05 0.05
+}
+Ball {
+  translation 0.3 0.07091367083626632 -0.3
+  rotation 0 1 0 0
+  radius 0.02
+}
+Ball {
+  translation -0.5 0.24491367034859576 -0.1
+  rotation 0 1 0 0
+  name "ball(1)"
+  radius 0.02
+}
+Ball {
+  translation 0 0.444914 0.4
+  rotation 0 1 0 0
+  name "ball(2)"
+  radius 0.02
+}

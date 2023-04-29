@@ -1,0 +1,188 @@
+\documentclass[a4paper]{article}
+\usepackage[inner=2.0cm,outer=2.0cm,top=1.5cm,bottom=2.0cm]{geometry}
+\usepackage{setspace}
+\usepackage[portuguese]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{rotating}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{indentfirst}
+\usepackage[normalem]{ulem}
+\usepackage{enumitem}
+\usepackage[rgb]{xcolor}
+\usepackage[colorlinks=true, urlcolor=blue, linkcolor=blue, citecolor=blue]{hyperref}
+\newcommand{\stkout}[1]{\ifmmode\text{\sout{\ensuremath{#1}}}\else\sout{#1}\fi}
+%%
+\usepackage{listings}
+\usepackage{color}
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\lstset{frame=tb,
+language=c++,
+aboveskip=3mm,
+belowskip=3mm,
+showstringspaces=false,
+columns=flexible,
+basicstyle={\small\ttfamily},
+numbers=left,
+numberstyle=\tiny\color{gray},
+keywordstyle=\color{blue},
+commentstyle=\color{dkgreen},
+stringstyle=\color{mauve},
+breaklines=true,
+breakatwhitespace=true,
+tabsize=4,
+frame=shadowbox,
+literate={á}{{\'a}}1 {ã}{{\~a}}1 {é}{{\'e}}1 {ç}{\c{c}}1 {í}{\'i}1 {ê}{\^e}1
+{ú}{\'u}1 {ô}{\^{o}}1 {Í}{\'{I}}1 {ó}{\'{o}}1 {â}{\^{a}}1 {Â}{\^{A}}1 {à}{\`{a}}1
+{õ}{{\~o}}1,
+}
+%%
+\newcommand{\homework}[5]{\pagestyle{myheadings}
+\thispagestyle{plain}
+\newpage
+\setcounter{page}{1}
+\noindent
+\begin{center}
+\framebox{\vbox{\vspace{2mm}
+\hbox to 6.28in {{\bf PEL 215 Robótica Móvel \hfill {\small (#2)}} }
+\vspace{6mm}
+\hbox to 6.28in {{\large \hfill #1  \hfill} }
+\vspace{6mm}
+\hbox to 6.28in {{\it Professor: {\rm #3}} \hfill Nome: {\rm  #4}, RA: {\rm #5}}
+\vspace{2mm}}}
+\end{center}
+\markboth{#1}{#1}
+\vspace*{4mm}}
+%%
+\hypersetup{pdfauthor={Leonardo Costa},
+            pdftitle={},
+            pdfkeywords={},
+            pdfcreator={PDFLaTeX},
+            pdfproducer={PDFLaTeX}}
+%%
+\begin{document}
+\homework{Tarefa \#1 Sensores}{Data: \today}
+{Prof. Dr. Flavio Tonidandel} %% Professor
+{Leonardo da Silva Costa}{11.216.091--6}
+
+\section{Introdução}
+
+Esta tarefa tem como objetivo fazer com que o robô seja capaz de navegar pelo
+ambiente sem colidir com os obstáculos. O ambiente é um quadrado de $10\times
+10\;m$ e possui 8 obstáculos estáticos posicionados de forma aleatória no
+espaço. O robô utiliza um sistema de movimentação diferencial com tração nas
+quatro rodas e possui 16 sensores ultrassom, metade posicionada na frente do
+robô, e metade posicionada na parte de trás.
+
+O funcionamento do sensor pode ser entendido a partir da sua \textit{lookup
+table}, que pode ser vista na Tabela~\ref{tab:lookup}.
+
+\begin{table}[!htb]
+    \centering
+    \caption{\textit{Lookup table} do sensor utilizado.}\label{tab:lookup}
+    \begin{tabular}{ccc}
+        \toprule
+        Distância $[m]$ & Valor medido & Desvio padrão do ruído $[\%]$ \\
+        \toprule
+        0 & 1024  & 1 \\
+        5 & 0     & 1 \\
+        \bottomrule
+   \end{tabular}
+\end{table}
+
+A tabela mostra que, para uma distância de $0\;m$ o sensor irá ler um valor de
+1024, e para uma distância igual ou superior à $5\;m$ ele irá ler um valor
+próximo de 0. Junto com essas medições também existirá um ruído gaussiano
+com desvio padrão de $1\%$.
+
+\section{Estratégia}
+
+\subsection{Leitura dos sensores}
+
+Primeiramente, foi feito com que os sensores sejam lidos de forma intercalada,
+sempre pulando no mínimo 2 sensores entre os que estão ativos, isto pode ser
+visto na Tabela~\ref{tab:leitura_sensores}, onde, o X indica que o sensor foi
+lido.
+
+\begin{table}[!htb]
+    \centering
+    \caption{Leitura dos sensores.}\label{tab:leitura_sensores}
+    \begin{tabular}{ccccccccc}
+        \toprule
+        Sensor & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+        \toprule
+        Leitura 0 & X & - & - & X & - & - & X & - \\
+        Leitura 1 & - & X & - & - & X & - & - & X \\
+        Leitura 2 & - & - & X & - & - & X & - & - \\
+        \bottomrule
+   \end{tabular}
+\end{table}
+
+Além disso, os sensores foram modelados como vetores, cujo módulo é a sua
+leitura atual e o ângulo ($\theta$) é o seu posicionamento na carcaça do robô,
+o sentido anti-horário é positivo e o horário é negativo. Uma ilustração disso
+pode ser vista na Figura~\ref{fig:vetores}.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Interpretação vetorial dos sensores.}\label{fig:vetores}
+    \includegraphics[width=0.5\linewidth]{./Imagens/sensores}
+\end{figure}
+
+Com essa representação fica mais fácil tratar os dados e saber em que direção
+existe um obstáculo. Isto é utilizado para decidir se o robô deve virar para a
+direita ou esquerda quando encontrar um obstáculo, por exemplo.
+
+\subsection{Desvio dos obstáculos}
+
+A estratégia utilizada para desviar dos obstáculos consiste em fazer com que o
+robô procure minimizar o custo $C$, definido na Equação~\eqref{eq:custo}, dado
+um conjunto de medidas $S_n$, obtidas no instante em que uma das medidas
+superar o limite de 900 ($0.6\;m$). Isso faz com que o robô procure sempre a
+direção com obstáculos mais distantes.
+
+\begin{align}
+    C = \sum_{n=0}^8 S_n \label{eq:custo}
+\end{align}
+
+Para evitar que o robô fique indeciso devido à variação nos valores lidos, foi
+utilizada uma máquina de estados, que controla se ele deve se movimentar para
+frente ou desviar de um obstáculo. A máquina troca para o estado de desvio de
+obstáculo caso algum sensor ultrapasse o limite de 900, e volta ao estado de
+movimentação quando o robô encontrar uma direção que diminua o custo ($C$) em
+pelo menos $20\%$ do valor que foi lido quando a leitura atingiu o limite. Tudo
+isso está ilustrado na Figura~\ref{fig:maquina}.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Máquina de estados para a navegação.}\label{fig:maquina}
+    \includegraphics[width=0.3\linewidth]{./Imagens/maquina}
+\end{figure}
+
+Dependendo da direção que está o obstáculo mais próximo o robô irá rotacionar
+para a direita ou para a esquerda.
+
+\section{Código}
+
+O código funciona de maneira bem simples, toda vez em que foi feita a
+atualização dos sensores o robô analisa se deve continuar indo em frente ou se
+deve desviar de um obstáculo.
+
+Tudo foi dividido em três classes, uma que controla a movimentação do robô, uma
+para modelar os sensores de forma vetorial, e outra para controlar a navegação
+do robô, isto é, fazer a leitura e tratamento de todos os sensores e calcular
+como o robô deve se movimentar para evitar os obstáculos.
+
+\lstinputlisting{../Simulacao/controllers/robotController/robotController.cpp}
+
+\section{Vídeo}
+
+Link para o vídeo no Youtube \url{https://www.youtube.com/watch?v=OGsEpi4N7zQ}.
+
+\end{document}

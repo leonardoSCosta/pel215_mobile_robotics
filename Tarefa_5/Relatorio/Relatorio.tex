@@ -1,0 +1,152 @@
+\documentclass[a4paper]{article}
+\usepackage[inner=2.0cm,outer=2.0cm,top=1.5cm,bottom=2.0cm]{geometry}
+\usepackage{setspace}
+\usepackage[portuguese]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{rotating}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{indentfirst}
+\usepackage[normalem]{ulem}
+\usepackage{enumitem}
+\usepackage[rgb]{xcolor}
+\usepackage[colorlinks=true, urlcolor=blue, linkcolor=blue, citecolor=blue]{hyperref}
+\newcommand{\stkout}[1]{\ifmmode\text{\sout{\ensuremath{#1}}}\else\sout{#1}\fi}
+%%
+\usepackage{listings}
+\usepackage{color}
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\lstset{frame=tb,
+language=c++,
+aboveskip=3mm,
+belowskip=3mm,
+showstringspaces=false,
+columns=flexible,
+basicstyle={\small\ttfamily},
+numbers=left,
+numberstyle=\tiny\color{gray},
+keywordstyle=\color{blue},
+commentstyle=\color{dkgreen},
+stringstyle=\color{mauve},
+breaklines=true,
+breakatwhitespace=true,
+tabsize=4,
+frame=shadowbox,
+literate={á}{{\'a}}1 {ã}{{\~a}}1 {é}{{\'e}}1 {ç}{\c{c}}1 {í}{\'i}1 {ê}{\^e}1
+{ú}{\'u}1 {ô}{\^{o}}1 {Í}{\'{I}}1 {ó}{\'{o}}1 {â}{\^{a}}1 {Â}{\^{A}}1 {à}{\`{a}}1
+{õ}{{\~o}}1,
+}
+%%
+\newcommand{\homework}[5]{\pagestyle{myheadings}
+\thispagestyle{plain}
+\newpage
+\setcounter{page}{1}
+\noindent
+\begin{center}
+\framebox{\vbox{\vspace{2mm}
+\hbox to 6.28in {{\bf PEL 215 Robótica Móvel \hfill {\small (#2)}} }
+\vspace{6mm}
+\hbox to 6.28in {{\large \hfill #1  \hfill} }
+\vspace{6mm}
+\hbox to 6.28in {{\it Professor: {\rm #3}} \hfill Nome: {\rm  #4}, RA: {\rm #5}}
+\vspace{2mm}}}
+\end{center}
+\markboth{#1}{#1}
+\vspace*{4mm}}
+%%
+\hypersetup{pdfauthor={Leonardo Costa},
+            pdftitle={},
+            pdfkeywords={},
+            pdfcreator={PDFLaTeX},
+            pdfproducer={PDFLaTeX}}
+%%
+
+\begin{document}
+\homework{Tarefa \#5 Robôs Móveis --- Cinemática}{Data: \today}
+{Prof.~Dr.~Flavio Tonidandel} %% Professor
+{Leonardo da Silva Costa}{12.13.06--5}
+
+\section{Introdução}
+
+Esta tarefa é dividia em dois exercícios, no primeiro, um robô com sistema
+diferencial de movimentação deve percorrer 4 trajetórias circulares de diâmetro
+$1,\,2,\,3$ e $4\;m$. No segundo, um robô omnidirecional deve percorrer uma
+trajetória em formato de hexágono, neste caso, o hexágono tem lados de
+$1.8\;m$.
+
+\section{Estratégia}
+
+\subsection{Exercício 1}
+
+Este robô é bem simples e as equações de movimentação foram disponibilizadas na
+aula. Para utilizá-las basta definir a velocidade de um dos lados e calcular a
+do outro lado. Isso pode ser visto nas Equações~\eqref{eq:vr} e~\eqref{eq:vl}.
+
+\begin{align}
+    V_r &= V_{def}r \label{eq:vr}\\
+    V_l &= V_r - L \frac{V_r}{R + L/2} \label{eq:vl}
+\end{align}
+
+Onde, $V_r$ é a velocidade da roda direita, $V_l$ é a velocidade da roda
+esquerda, $V_{def} = 6.2\;rad/s$ é a velocidade definida, $r = 20,5\;mm$ é o
+raio da roda, $L = 57,2\;mm$ é a largura do robô, $R$ é o raio da trajetória.
+
+Para calcular a velocidade angular de cada roda basta dividir a velocidade
+obtida nestas equações por $r$.
+
+\subsection{Exercício 2}
+
+Já para este robô, a cinemática inversa pode ser vista na
+Equação~\eqref{eq:cin_inv_omni}.
+
+\begin{equation}
+    \begin{bmatrix}
+        \omega_1 \\ \omega_2 \\ \omega_3 \\ \omega_4
+    \end{bmatrix} =
+    \frac 1 R
+    \begin{bmatrix}
+        1 & -1 & -(a+b) \\
+        1 &  1 &  (a+b) \\
+        1 &  1 & -(a+b) \\
+        1 & -1 &  (a+b) \\
+    \end{bmatrix}
+    \begin{bmatrix}
+        v_x \\ v_y \\ \omega
+    \end{bmatrix} \label{eq:cin_inv_omni}
+\end{equation}
+
+Onde, $\omega_n$ é a rotação da roda $n = [1, 2, 3, 4]$, $R = 50\;mm$ é o raio
+da roda, $a = 235,5\;mm$ é a distância, em $y$, entre o centro do robô e o
+centro da roda, $b = 150\;mm$ é a distância, em $x$, entre o centro do robô e o
+centro da roda, $v_x = v\cos{\theta}$ e $v_y = v\sin{\theta}$ são as
+velocidades de translação e $\omega$ é a velocidade de rotação. Vale a pena
+lembrar que, nesta equação, já foi feita a simplificação considerando o ângulo
+dos roletes $\gamma = 45^\circ$.
+
+Para este exercício, a troca de direção foi feita com base no tempo que o robô
+leva para percorrer uma certa distância ($t = \frac{\Delta S}{v}$), dessa
+forma, para percorrer os trechos horizontais o tempo é $t = \frac{1,8}{v}\;s$,
+e para os trechos diagonais o tempo é $t = \frac{1,8\sqrt{2}}{v}\;s$. No
+entanto, para que estas equações sejam válidas, não pode ocorrer saturação nos
+motores, por conta disso, o valor escolhido para $v$ foi bem baixo
+($0.5\;m/s$).
+
+\section{Código --- Exercício 1}
+
+\lstinputlisting{../Simulacao_1/controllers/diffDriveController/diffDriveController.cpp}
+
+\section{Código --- Exercício 2}
+
+\lstinputlisting{../Simulacao_2/controllers/robotController/robotController.cpp}
+
+\section{Vídeo}
+
+Link para o vídeo no Youtube \url{https://www.youtube.com/watch?v=82LunqtU-Sg}.
+
+\end{document}

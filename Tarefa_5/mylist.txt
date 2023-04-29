@@ -1,0 +1,3 @@
+// ffmpeg -f concat -safe 0 -i mylist.txt -c copy Tarefa_5.mp4 - juntar dois videos
+file './Exercicio_1.mp4'
+file './Exercicio_2.mp4'

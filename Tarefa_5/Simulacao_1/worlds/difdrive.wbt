@@ -1,0 +1,32 @@
+#VRML_SIM R2021b utf8
+WorldInfo {
+  coordinateSystem "NUE"
+}
+Viewpoint {
+  orientation -0.0015946850044304965 -0.7049603560493806 -0.7092449177671045 3.1470092331923
+  position -0.6789199191753292 5.038526722375109 0.3161748894008923
+  follow "rectangle arena"
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  translation -2.3814445971753155 -1.865174681370263e-14 0.06548630388031579
+  floorSize 5 5
+  floorTileSize 5 5
+  floorAppearance PBRAppearance {
+    baseColorMap ImageTexture {
+      url [
+        "BasesCircularesInv.png"
+        ""
+      ]
+    }
+    roughness 1
+    metalness 0
+  }
+}
+E-puck {
+  translation -0.45 0 0.068
+  controller "diffDriveController"
+}

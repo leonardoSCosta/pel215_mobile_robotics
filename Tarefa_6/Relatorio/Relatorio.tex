@@ -1,0 +1,178 @@
+\documentclass[a4paper]{article}
+\usepackage[inner=2.0cm,outer=2.0cm,top=1.5cm,bottom=2.0cm]{geometry}
+\usepackage{setspace}
+\usepackage[portuguese]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{rotating}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{indentfirst}
+\usepackage[normalem]{ulem}
+\usepackage{enumitem}
+\usepackage[rgb]{xcolor}
+\usepackage[colorlinks=true, urlcolor=blue, linkcolor=blue, citecolor=blue]{hyperref}
+\newcommand{\stkout}[1]{\ifmmode\text{\sout{\ensuremath{#1}}}\else\sout{#1}\fi}
+%%
+\usepackage{listings}
+\usepackage{color}
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\lstset{frame=tb,
+language=c++,
+aboveskip=3mm,
+belowskip=3mm,
+showstringspaces=false,
+columns=flexible,
+basicstyle={\small\ttfamily},
+numbers=left,
+numberstyle=\tiny\color{gray},
+keywordstyle=\color{blue},
+commentstyle=\color{dkgreen},
+stringstyle=\color{mauve},
+breaklines=true,
+breakatwhitespace=true,
+tabsize=4,
+frame=shadowbox,
+literate={á}{{\'a}}1 {ã}{{\~a}}1 {é}{{\'e}}1 {ç}{\c{c}}1 {í}{\'\i}1 {ê}{\^e}1
+{ú}{\'u}1 {ô}{\^{o}}1 {Í}{\'{I}}1 {ó}{\'{o}}1 {â}{\^{a}}1 {Â}{\^{A}}1 {à}{\`{a}}1
+{õ}{{\~o}}1,
+}
+%%
+\newcommand{\homework}[5]{\pagestyle{myheadings}
+\thispagestyle{plain}
+\newpage
+\setcounter{page}{1}
+\noindent
+\begin{center}
+\framebox{\vbox{\vspace{2mm}
+\hbox to 6.28in {{\bf PEL 215 Robótica Móvel \hfill {\small (#2)}} }
+\vspace{6mm}
+\hbox to 6.28in {{\large \hfill #1  \hfill} }
+\vspace{6mm}
+\hbox to 6.28in {{\it Professor: {\rm #3}} \hfill Nome: {\rm  #4}, RA: {\rm #5}}
+\vspace{2mm}}}
+\end{center}
+\markboth{#1}{#1}
+\vspace*{4mm}}
+%%
+\hypersetup{pdfauthor={Leonardo Costa},
+            pdftitle={},
+            pdfkeywords={},
+            pdfcreator={PDFLaTeX},
+            pdfproducer={PDFLaTeX}}
+%%
+
+\begin{document}
+\homework{Tarefa \#6 Navegação --- Campos Potenciais}{Data: \today}
+{Prof.~Dr.~Flavio Tonidandel} %% Professor
+{Leonardo da Silva Costa}{12.13.06--5}
+
+\section{Introdução}
+
+Nesta tarefa, o robô deve navegar pelo ambiente utilizando a técnica de campos
+potenciais. O mapa do ambiente (posição dos obstáculos) já é conhecido e pode
+ser visto na Figura~\ref{fig:ambiente}.
+
+\begin{figure}[!htb]
+    \centering
+    \caption{Ambiente no webots.}\label{fig:ambiente}
+    \includegraphics[width=0.7\linewidth]{./Imagens/ambiente_webots}
+\end{figure}
+
+Foram utilizados 25 obstáculos, a posição de cada um foi gerada de forma
+aleatória através do seguinte código, que já gera a \textit{string} para ser
+colocada no arquivo do mundo do webots (\textit{worlds/Tarefa\_6.wbt}), e
+também o código de inicialização do mapa.
+
+\lstinputlisting[language=Python]{../Simulacao/worlds/random_positions.py}
+
+\section{Estratégia}
+
+Já que a estrutura era bem parecida, o código feito para modelar o mapa na
+Tarefa 3 (SLAM) foi reutilizado para modelar o mapa utilizado aqui. Para a
+movimentação do robô também foi possível reaproveitar o código da Tarefa 5
+(Cinemática para robôs móveis), entretanto, foi necessário adicionar uma
+modificação para considerar a mudança na orientação do robô durante a
+movimentação.
+
+Assim, só foi necessário implementar as funcionalidades da técnica de campos
+potenciais, isto é, implementar o cálculo do campo de atração e repulsão
+(Equações~\eqref{eq:u_att},~\eqref{eq:u_rep} e~\eqref{eq:u}).
+
+\begin{align}
+    U_{att}(q) &= \frac 1 2 k_{att} \| q - q_{target} \|^2 \label{eq:u_att}\\
+    U_{rep}(q) &= \begin{cases}
+                  \frac 1 2 k_{rep} \left( \frac{1}{\rho _q} - \frac{1}{\rho _0} \right),\;\text{se } \rho_Q < \rho_0 \\
+                  0
+                  \end{cases} \label{eq:u_rep} \\
+    U(q) &= \min(U_{att} + U_{rep},\,U_{\max})\label{eq:u}
+\end{align}
+
+As constantes $k_{att},\,k_{rep},\,\rho_0$ e intensidade máxima de campo
+($U_{\max}$) escolhidas foram:
+
+\begin{itemize}
+    \item $k_{att} = 6.3$
+    \item $k_{rep} = 1000$
+    \item $\rho_0 = 10$
+    \item $U_{\max} = 8000$
+\end{itemize}
+
+E o mapa utilizado possui $50\times 50$ células para um ambiente de $20 \times
+20\;m$.
+
+\section{Resultados}
+
+Para checar se tudo estava sendo calculado corretamente, os dados do mapa foram
+escritos num arquivo binário, que foi lido por um código em Python para mostrar
+o gráfico 3D do campo potencial gerado. O resultado pode ser visto nas
+Figuras~\ref{fig:campo_3},~\ref{fig:campo_1} e~\ref{fig:campo_3}. A
+Figura~\ref{fig:campo_3} está na mesma orientação da Figura~\ref{fig:ambiente},
+as outras estão rotacionadas. A posição de destino é $(8,\,3)\;m$ ou
+$(45,\,32)$ células.
+
+\begin{figure}[!htb]
+    \begin{minipage}{0.5\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{./Imagens/ambiente_webots}
+        \end{minipage}%
+    \begin{minipage}{0.5\linewidth}
+        \centering
+        \caption{Campo potencial gerado.}\label{fig:campo_3}
+        \includegraphics[width=\linewidth]{./Imagens/campo_potencial_3.eps}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[!htb]
+    \begin{minipage}{0.5\linewidth}
+        \centering
+        \caption{Campo potencial gerado.}\label{fig:campo_1}
+        \includegraphics[width=\linewidth]{./Imagens/campo_potencial_1.eps}
+    \end{minipage}%
+    \begin{minipage}{0.5\linewidth}
+        \centering
+        \caption{Campo potencial gerado.}\label{fig:campo_2}
+        \includegraphics[width=\linewidth]{./Imagens/campo_potencial_2.eps}
+    \end{minipage}
+\end{figure}
+
+\section{Código}
+
+\subsection{Tarefa}
+
+\lstinputlisting{../Simulacao/controllers/robotController/robotController.cpp}
+
+\subsection{Gráfico 3D}
+
+\lstinputlisting[language=Python]{../PlanningViewer/planning_viewer.py}
+
+\section{Vídeo}
+
+Link para o vídeo no Youtube \url{https://www.youtube.com/watch?v=oIeaYhLF4Eo}.
+
+\end{document}
