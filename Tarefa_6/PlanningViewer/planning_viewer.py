@@ -4,6 +4,7 @@ Plota o gráfico em 3D do campo potencial
 import matplotlib.pyplot as plt
 from matplotlib import cm
 from matplotlib.ticker import LinearLocator, FormatStrFormatter
+from mpl_toolkits.mplot3d import axes3d, Axes3D #<-- Note the capitalization! 
 
 import numpy as np
 
@@ -14,8 +15,7 @@ if __name__ == "__main__":
     y_size = int(data[1])
     robot = data[2:4]
 
-    fig = plt.figure()
-    ax = fig.gca(projection='3d')
+    fig, ax = plt.subplots(subplot_kw={"projection": "3d"})
 
     # Organiza os dados
     X = np.arange(0, x_size, 1)
